@@ -25,14 +25,14 @@ The language with the empty prefix is the default. Blueprint does not infer a lo
 
 ## Declare translated fields
 
-The [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database-Tutorial-EShop-Checkout#define-a-contract) declares:
+The [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#define-a-contract) declares:
 
 ```csharp
 [Multilingual, MaxLength(200)]
-string? Title { get; set; }
+public abstract string? Title { get; set; }
 ```
 
-This declaration belongs inside the entity interface, with `Blueprint.Database.Entities.Annotations` and `System.ComponentModel.DataAnnotations` imported.
+This declaration belongs inside an abstract entity class derived from `BlueprintEntityDB` or `BlueprintEntityRAM`, with `Blueprint.Entities.Annotations` and `System.ComponentModel.DataAnnotations` imported. An implemented multilingual property must use overridable `virtual` accessors so the generated subclass can select its translation.
 
 | Language ID | Prefix | SQL column for `Title` |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Generated suffixes use the uppercased prefix while preserving the base column na
 ## Write translations
 
 ```csharp
-using Blueprint.Database.Entities;
+using Blueprint.Entities;
 
 Product product = Product.Create();
 product.SKU = "CAMERA-TRANSLATED-001";
@@ -85,10 +85,10 @@ Apply `[FallbackToDefaultLanguage]` alongside `[Multilingual]` before registerin
 ```csharp
 [Multilingual]
 [FallbackToDefaultLanguage]
-string? Title { get; set; }
+public abstract string? Title { get; set; }
 ```
 
-Both annotations belong to `Blueprint.Database.Entities.Annotations`. Registration rejects `[FallbackToDefaultLanguage]` without `[Multilingual]`, or on a property that is not a mapped string.
+Both annotations belong to `Blueprint.Entities.Annotations`. Registration rejects `[FallbackToDefaultLanguage]` without `[Multilingual]`, or on a property that is not a mapped string.
 
 When the selected translation is `null` or `""`, reads return the default-language value. The default is the language with an empty `Prefix`, regardless of its ID or position in the language list. Whitespace-only values, such as `" "`, are returned unchanged. If the default value is also missing, its exact `null` or empty value is returned; no other language is searched. Properties without the annotation keep their existing behavior.
 
@@ -120,7 +120,7 @@ The same resolution rules apply to materialized entities, related entities, SQL 
 List<string?> titles = Product.Where(item => item.Title == "Camera", 2).Select(item => item.Title).ToList();
 ```
 
-SQL and RAM use the same fallback rules; ordinary comparison and sorting semantics still follow their respective providers, as described in [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAM-Caching#queries-and-sql-fallback). Queries inside a transaction continue to read SQL directly. Unknown language IDs remain invalid. Adding or removing this annotation changes read behavior without adding columns or modifying existing translations.
+SQL and RAM use the same fallback rules; ordinary comparison and sorting semantics still follow their respective providers, as described in [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#queries-and-sql-fallback). Queries inside a transaction continue to read SQL directly. Unknown language IDs remain invalid. Adding or removing this annotation changes read behavior without adding columns or modifying existing translations.
 
 ## Required translations and configuration changes
 
@@ -130,8 +130,8 @@ An explicit `[Required]` requires a value for every configured translation. Non-
 
 The database copies and validates its language configuration during construction. Mutating the original list has no effect. Read the configuration through `database.Languages`. To change languages, stop background work that uses the database, dispose the current database, create one with the new configuration, and register its contracts. Re-query entities from that model.
 
-Adding a language may add SQL columns during registration. A new required translation on populated data needs an explicit default or migration. Removing a language does not automatically delete its old columns. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-Entities-Schema-Synchronization).
+Adding a language may add SQL columns during registration. A new required translation on populated data needs an explicit default or migration. Removing a language does not automatically delete its old columns. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization).
 
 ## Related topics
 
-[Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/Getting-Started) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Database-Entities-Annotations) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-Queries-and-CRUD) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-Entities-Schema-Synchronization)
+[Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization)

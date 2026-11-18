@@ -34,20 +34,20 @@ Blueprint does not automatically drop removed tables or columns. It does not inf
 
 For a C# rename that should preserve the existing SQL column, use `[Column("ExistingColumnName")]`. For an actual database rename or data transformation, prepare an explicit migration before registering the new model.
 
-A removed column can still affect writes: an old required column without a usable default may reject inserts even though it is no longer in the interface. Include retained columns and constraints in your migration review.
+A removed column can still affect writes: an old required column without a usable default may reject inserts even though it is no longer in the class. Include retained columns and constraints in your migration review.
 
 ## Atomicity and failures
 
 Schema changes are protected by a SQL transaction and an application lock, with table locking where needed. If synchronization fails, schema changes in that transaction are rolled back. The previous active model is retained, and a newly added registration is removed.
 
-RAM-cache prerequisites include database-level Change Tracking and snapshot-isolation settings. These can be enabled before the schema transaction and remain enabled if a later step fails. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAM-Caching#sql-server-requirements).
+RAM-cache prerequisites include database-level Change Tracking and snapshot-isolation settings. These can be enabled before the schema transaction and remain enabled if a later step fails. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#sql-server-requirements).
 
 Registration requires appropriate SQL permissions, including creation or alteration of objects when needed. It can fail for incompatible existing data, duplicate values in a proposed unique index, invalid relationships, or unsupported type changes. Resolve the reported model or data problem before retrying.
 
 ## Generated IDs
 
-Every entity has one `long` ID regardless of its language. IDs use per-table SQL sequences. Do not assign IDs to new entities, depend on contiguous values, or treat ID order as transaction commit order. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-Tutorial-EShop-Checkout#ids).
+Every entity has one `long` ID regardless of its language. IDs use per-table SQL sequences. Do not assign IDs to new entities, depend on contiguous values, or treat ID order as transaction commit order. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#ids).
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlServer) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Database-Entities-Annotations) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAM-Caching) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)

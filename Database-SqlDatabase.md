@@ -1,10 +1,10 @@
-# SQL Server
+# SqlDatabase (Microsoft SQL Server)
 
 `SqlDatabase`, in the `Blueprint.Database.Sql` namespace, is Blueprint's Microsoft SQL Server provider. It inherits configuration, entity registration, and resource management from the abstract [BlueprintDatabase](https://github.com/SourceRabbit/Blueprint/wiki/Database-BlueprintDatabase) class and implements `IDisposable`.
 
 This guide covers connection settings, languages, entity registration, and application lifetime. Its complete example follows the [EntitiesTutorial](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint.Tests/Tutorial1/EntitiesTutorial.cs) initialization flow.
 
-Before writing code, read [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing). Follow [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/Getting-Started) to reference Blueprint in a .NET 10 application using C# 14.
+Before writing code, read [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing). Follow [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) to reference Blueprint in a .NET 10 application using C# 14.
 
 ## Configuration and languages
 
@@ -22,7 +22,7 @@ The language list must satisfy these rules:
 - Exactly one language has `string.Empty` as its prefix. This is the default language, regardless of its ID or position in the list.
 - Null languages, null prefixes, and nonempty whitespace-only prefixes are rejected.
 
-The database keeps an independent copy of the list. Changing the supplied list later does not reconfigure its languages. After activation, read the configured languages through `database.Languages`. For translation storage, language selection, and changing language configurations, see [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Database-Multilingual-Entities).
+The database keeps an independent copy of the list. Changing the supplied list later does not reconfigure its languages. After activation, read the configured languages through `database.Languages`. For translation storage, language selection, and changing language configurations, see [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities).
 
 ### A database with one language
 
@@ -130,14 +130,14 @@ The provider requires a server value, rejects `AttachDBFilename`, and does not a
 
 The following standalone `Program.cs` adapts the tutorial with `public static void Main()` and private static fields. It includes Product and the three iPhone inserts. Use this as one complete example, rather than combining it with another `Main()` from the manual.
 
-It uses the local Windows-authentication connection string, English and Greek, and a five-second cache refresh interval. Product has `[RAMCached]`, so the account also needs the cache permissions described below.
+It uses the local Windows-authentication connection string, English and Greek, and a five-second cache refresh interval. Product derives from `BlueprintEntityRAM`, so the account also needs the cache permissions described below.
 
 ```csharp
 using Blueprint.Database;
 using Blueprint.Database.Sql;
 using Blueprint.Fundamentals;
-using Blueprint.Database.Entities.Annotations;
-using Blueprint.Database.Entities;
+using Blueprint.Entities.Annotations;
+using Blueprint.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -233,24 +233,23 @@ namespace BlueprintManual
 
     /// <summary>Describes a product with multilingual content, a price, and stock quantity.</summary>
     [Entity("Products")]
-    [RAMCached]
-    public interface Product : BlueprintEntity
+    public abstract class Product : BlueprintEntityRAM
     {
-        string SKU { get; set; }
+        public abstract string SKU { get; set; }
 
         [Multilingual]
-        string Title { get; set; }
+        public abstract string Title { get; set; }
 
         [Multilingual]
-        string ShortDescription { get; set; }
+        public abstract string ShortDescription { get; set; }
 
         [Multilingual]
-        string Description { get; set; }
+        public abstract string Description { get; set; }
 
         [Precision(18, 2)]
-        decimal Price { get; set; }
+        public abstract decimal Price { get; set; }
 
-        int Stock { get; set; }
+        public abstract int Stock { get; set; }
     }
 }
 ```
@@ -271,11 +270,11 @@ The refresh interval configures polling while the database is active. This conso
 
 Use `database.RegisterEntity<Product>()` to add a contract. The equivalent overload is `database.RegisterEntity(typeof(Product))`; these are alternative forms of the same registration.
 
-Each contract must be a public interface extending `BlueprintEntity`, marked with `[Entity]`. Related entity contracts are discovered from registered contracts; Blueprint does not scan all loaded assemblies for entities.
+Each contract must be a public, non-sealed class deriving from `BlueprintEntityDB` or `BlueprintEntityRAM`, marked with `[Entity]`. Related entity contracts are discovered from registered contracts; Blueprint does not scan all loaded assemblies for entities.
 
-Registration performs provider work immediately. With SQL Server, it synchronizes the schema and loads every registered `[RAMCached]` table, including its translations, before returning. Repeating registration for the same type synchronizes again without adding a duplicate registration.
+Registration performs provider work immediately. With SQL Server, it synchronizes the schema and loads every discovered `BlueprintEntityRAM` table, including its translations, before returning. Related DB entities remain SQL-backed. Repeating registration for the same type synchronizes again without adding a duplicate registration.
 
-New contracts can also be registered through `database` after database initialization. If synchronization or cache loading fails, a newly added registration is removed and the previous active model and cache remain available. This does not mean every SQL Server configuration change is undone; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-Entities-Schema-Synchronization) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAM-Caching) for details.
+New contracts can also be registered through `database` after database initialization. If synchronization or cache loading fails, a newly added registration is removed and the previous active model and cache remain available. This does not mean every SQL Server configuration change is undone; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) for details.
 
 ## Shared properties and services
 
@@ -288,7 +287,7 @@ New contracts can also be registered through `database` after database initializ
 | `Languages` | Gets the independent, read-only language configuration. |
 | `Dispose()` | Clears the active database, releases resources, and prevents further data operations. |
 
-`RAMCacheRefreshInterval` accepts values from one millisecond through the supported timer range, and can be changed before or after entity registration. It configures polling for entities marked `[RAMCached]`; it does not enable caching on other entities. The interval is not a guaranteed maximum delay before external changes become visible. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAM-Caching).
+`RAMCacheRefreshInterval` accepts values from one millisecond through the supported timer range, and can be changed before or after entity registration. It configures polling only for entities derived from `BlueprintEntityRAM`; AutoInclude DB targets use their database executor. The interval is not a guaranteed maximum delay before external changes become visible. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching).
 
 The languages are configured at construction and exposed through `BlueprintDatabase.Languages`, not through a writable database property. To use another connection or language configuration, create a new database instance and register its entities.
 
@@ -296,9 +295,9 @@ The languages are configured at construction and exposed through `BlueprintDatab
 
 Use the database for configuration, registration, and lifetime management. Create and access data through the Entity API, such as `Product.Create()`, `Product.Where(...)`, `Product.Insert(...)`, and `Product.Update(...)`.
 
-Although `BlueprintDatabase` exposes `Create<TEntity>()`, direct use of this helper belongs to Blueprint's implementation. The former `Collection<TEntity>()` helper has been removed; queries and writes are accessed through the Entity API. Applications, demos, and tests use the Entity API. Import `Blueprint.Database.Entities` in files using its static extensions.
+Although `BlueprintDatabase` exposes `Create<TEntity>()`, direct use of this helper belongs to Blueprint's implementation. The former `Collection<TEntity>()` helper has been removed; queries and writes are accessed through the Entity API. Applications, demos, and tests use the Entity API. Import `Blueprint.Entities` in files using its static extensions.
 
-Entities returned by queries are independent instances without permanent tracking. Changing a property does not save it automatically; call the appropriate Entity method. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-Tutorial-EShop-Checkout) and [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-Queries-and-CRUD).
+Entities returned by queries are independent instances without permanent tracking. Changing a property does not save it automatically; call the appropriate Entity method. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial) and [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD).
 
 ## Execute SQL commands
 
@@ -332,7 +331,7 @@ Disposal rejects new calls but does not cancel or wait for an independent comman
 
 Keep one active `BlueprintDatabase` for the application. Successful provider initialization activates it automatically; creating another database while one is active throws. Failed initialization does not replace the active database. Its resources must remain available while queries, writes, and background work are running. A query returned by Where still needs its original database when it is enumerated, for example by `ToList()`.
 
-At application shutdown, stop or dispose any independent `BackgroundTasksManager` instances that use the database, then dispose the database. A manager waits for its running tasks and callbacks; database disposal does not stop managers. See [Background Tasks](https://github.com/SourceRabbit/Blueprint/wiki/Background-Tasks) for a nested using example that guarantees this order.
+At application shutdown, stop or dispose any independent `BackgroundTasksManager` instances that use the database, then dispose the database. A manager waits for its running tasks and callbacks; database disposal does not stop managers. See [Background Tasks](https://github.com/SourceRabbit/Blueprint/wiki/BackgroundTasks) for a nested using example that guarantees this order.
 
 Use a using block to dispose any successfully constructed database even when entity registration or application work fails. Disposal can be called repeatedly. After disposal, static Entity calls fail until a new database is initialized, and operations tied to the old database reject further use.
 
@@ -348,7 +347,7 @@ This synchronization does not make concurrent edits to an entity object safe, an
 
 The current provider needs a SQL identity that can connect to `master` and the application database. When objects are missing, initialization and registration also need permissions to create the database and synchronize its tables, columns, indexes, and sequences. Product insertion needs the corresponding write permissions.
 
-Because the tutorial marks Product with `[RAMCached]`, registration prepares SQL Server Change Tracking and snapshot isolation. Enabling missing settings requires the corresponding `ALTER DATABASE` and `ALTER TABLE` permissions. Reading the cache requires `SELECT` and `VIEW CHANGE TRACKING` on the relevant tables. Existing settings can already be provisioned by an administrator. See [RAM caching requirements](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAM-Caching#sql-server-requirements) and [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-Entities-Schema-Synchronization).
+Because the tutorial derives Product from `BlueprintEntityRAM`, registration prepares SQL Server Change Tracking and snapshot isolation. Enabling missing settings requires the corresponding `ALTER DATABASE` and `ALTER TABLE` permissions. Reading the cache requires `SELECT` and `VIEW CHANGE TRACKING` on the relevant tables. Existing settings can already be provisioned by an administrator. See [RAM caching requirements](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#sql-server-requirements) and [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization).
 
 ## Connection and initialization problems
 
@@ -359,10 +358,10 @@ Because the tutorial marks Product with `[RAMCached]`, registration prepares SQL
 | Certificate validation fails | Check the server certificate's trust, expiry, and host name. Keep the local-development exception separate from deployment settings. |
 | A different database is selected than expected | Check the first `SqlDatabase` constructor argument; it overrides the connection string's database value. |
 | Construction fails even though the database exists | This provider still connects to `master` during its initial check; inspect the exception and the account's access. |
-| Construction succeeds but registration fails | Inspect schema compatibility and permissions; `[RAMCached]` also needs Change Tracking and snapshot isolation. |
+| Construction succeeds but registration fails | Inspect schema compatibility and permissions; `BlueprintEntityRAM` also needs Change Tracking and snapshot isolation. |
 
 Use the SQL exception and its inner exception to identify the failing stage. General setup and persistence errors are covered in [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting).
 
 ## Related topics
 
-[BlueprintDatabase](https://github.com/SourceRabbit/Blueprint/wiki/Database-BlueprintDatabase) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/Getting-Started) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAM-Caching) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-Entities-Schema-Synchronization) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[BlueprintDatabase](https://github.com/SourceRabbit/Blueprint/wiki/Database-BlueprintDatabase) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
