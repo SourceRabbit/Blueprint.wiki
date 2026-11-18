@@ -15,21 +15,39 @@ For a complete initialization example, see [SQL Server](https://github.com/Sourc
 
 ## Configuration
 
-The protected base constructor receives a database name, a connection string, and a `List<BlueprintLanguage>`. It validates and stores the settings, captures an independent language configuration, and creates the instance's transaction factory. The base constructor does not open a database connection. The concrete provider initializes and activates the database before applications use the Entity API.
+The protected base constructor receives a database name, a connection string, a `List<BlueprintLanguage>`, and an optional `int poolSize = 10`. The pool size sets the number of EF Core contexts for this instance. Values below 1 throw `ArgumentOutOfRangeException`. The base constructor validates and stores the settings, captures an independent language configuration, and creates the instance's transaction factory. The base constructor does not open a database connection. The concrete provider initializes and activates the database before applications use the Entity API.
 
 The language list must be nonempty, with unique IDs and case-insensitively unique prefixes. Exactly one language must have an empty prefix; that language is the default. Changing the original list after construction does not reconfigure the database. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) for the full language rules and translation behavior.
 
-The database name, connection settings, and language configuration are read-only after construction. To change them, finish existing work, dispose the database, and initialize a new instance with the required configuration.
+The database name, connection settings, languages, and pool size are fixed at construction. To change them, finish existing work, dispose the database, and initialize a new instance with the required configuration.
 
 ## Properties
 
 | Property | Purpose |
 | --- | --- |
+| [ACTIVE_INSTANCE](#active_instance-and-getcontext) | Gets the active database, whose GetContext method reserves a pooled EF Core context. |
 | [Name](#name) | Gets the configured database name. |
 | [ConnectionString](#connectionstring) | Gets the connection settings stored by the provider. |
 | [Languages](#languages) | Gets the independent, read-only language configuration. |
 | [TransactionFactory](#transactionfactory) | Gets this database instance's factory for creating and executing transactions. |
 | [RAMCacheRefreshInterval](#ramcacherefreshinterval) | Gets or sets the polling interval for external changes to cached data. |
+
+### ACTIVE_INSTANCE and GetContext
+
+After provider initialization completes, applications can reserve a context through the active instance:
+
+```csharp
+using (BlueprintDatabaseContext context = BlueprintDatabase.ACTIVE_INSTANCE.GetContext())
+{
+    // Complete the database operation before returning the context.
+}
+```
+
+`ACTIVE_INSTANCE` returns the instance registered by the base constructor without checking for null. Access it only after initialization and before disposal. `GetContext()` replaces the former `Context` property. It reserves a free entry under the pool lock and waits if all `poolSize` contexts are in use.
+
+`Dispose()` and `DisposeAsync()` call `ReleaseContext(context)`, which clears tracking, disposes any remaining transaction, restores the default query language, and marks the entry free under the same lock. Waiting callers are then notified. Complete all work and enumeration before disposal, do not share a reserved context between threads, and do not use or dispose a reference again after returning it. Finish any manually opened connection and restore any EF settings you change before returning the context.
+
+Queries, transactions, and cache refreshes use this same pool. Independent Entity operations execute concurrently on separate contexts. A thread-local value keeps nested synchronous Entity calls and transaction callbacks on their operation's reserved context; it is cleared when the operation ends. Do not use asynchronous callbacks or move transaction work to another thread. Cache refreshes and snapshot indexes have separate synchronization. Return every context before registering entities or disposing the database. Rebuilding the entity model preserves the configured pool size. Database disposal permanently closes all contexts in the pool.
 
 ### Name
 
@@ -208,7 +226,7 @@ Stop or dispose independent `BackgroundTasksManager` instances that use the data
 
 Disposal calls the provider's resource-release hook, closes the context, and clears the active registration. Repeated disposal is safe. Operations tied to a disposed instance reject further use; static Entity API calls require a newly initialized database with the relevant contracts registered.
 
-The base class coordinates database operations through a shared lock to protect its context. This does not make concurrent edits to returned entity objects safe or coordinate writers in other processes. Database isolation, constraints, and concurrency tokens govern those writes.
+The base class reserves a separate pooled context for each concurrent operation. The pool lock protects reservation and release, not SQL execution. This does not make concurrent edits to returned entity objects safe or coordinate writers in other processes. Database isolation, constraints, and concurrency tokens govern those writes.
 
 ## Related topics
 
