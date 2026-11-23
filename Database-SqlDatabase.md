@@ -45,22 +45,22 @@ The database still requires a language list even when the application uses only 
 
 ## Connection string used by EntitiesTutorial
 
-The tutorial connects to a local SQL Server Express instance using Windows authentication:
+The tutorial uses Windows authentication to connect to the default local SQL Server instance.
 
 ```csharp
-string sqlServerConnectionString = "Server=.\\SQLEXPRESS;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
+string sqlServerConnectionString = "Server=.;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
 ```
 
 The server must already be installed and running. Blueprint can create the application database, but it does not install SQL Server or start its service.
 
 | Setting | Meaning |
 | --- | --- |
-| `Server=.\SQLEXPRESS` | Selects the named `SQLEXPRESS` instance on the local computer. |
+| `Server=.` | Selects the default SQL Server instance on the local computer. |
 | `Integrated Security=True` | Connects using the application's Windows identity. |
 | `Encrypt=True` | Encrypts the connection to this SQL Server instance. |
 | `TrustServerCertificate=True` | Skips certificate validation for this local-development connection. |
 
-In a regular C# string literal, write `\\` for the single backslash in an instance name. The connection string received by the driver contains `.\SQLEXPRESS`. Connection-string values are separated by semicolons. See Microsoft's [connection-string reference](https://learn.microsoft.com/en-us/sql/connect/ado-net/connection-strings?view=sql-server-ver17).
+Connection-string values are separated by semicolons. See Microsoft's [connection-string reference](https://learn.microsoft.com/en-us/sql/connect/ado-net/connection-strings?view=sql-server-ver17).
 
 `TrustServerCertificate=True` does not disable encryption when used with `Encrypt=True`, but it skips verification of the server certificate. For deployment, use `TrustServerCertificate=False` with a certificate trusted by the client and a server name matching that certificate. See [encryption and certificate validation](https://learn.microsoft.com/en-us/sql/connect/ado-net/encryption-and-certificate-validation?view=sql-server-ver17).
 
@@ -124,7 +124,7 @@ BlueprintDatabase db = new SqlDatabase("MyEshopDatabase", sqlServerConnectionStr
 
 The name argument overrides any `Database` or `Initial Catalog` value in the supplied connection string. Supplying a different database name only in that string does not select a different application database.
 
-Construction connects immediately. The current provider first connects to `master` to check for and, if necessary, create the named database, then initializes the application context. The account therefore needs access to `master` and the application database, plus database-creation permissions if the database is missing. Connection failures can occur before `RegisterEntity<Product>()` is called.
+Construction connects immediately. The current provider first connects to `master` to check for and, if necessary, create the named database, then initializes the application context. The account therefore needs access to `master` and the application database, plus database-creation permissions if the database is missing. Connection failures can occur before `RegisterEntities(typeof(Product))` is called.
 
 The provider requires a server value, rejects `AttachDBFilename`, and does not accept `master`, `model`, `msdb`, or `tempdb` as the application database. Database names must contain 1 to 128 characters without leading or trailing whitespace or control characters. These rules come from the [SqlDatabase implementation](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/Database/Sql/SqlDatabase.cs).
 
@@ -156,7 +156,7 @@ namespace BlueprintManual
         public static void Main()
         {
             // Step 1 - Configure the database connection.
-            string sqlServerConnectionString = "Server=.\\SQLEXPRESS;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
+            string sqlServerConnectionString = "Server=.;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
 
             // Step 2 - Initialize the languages used by the application.
             // Multilingual columns have a suffix for each non-default language.
@@ -169,7 +169,7 @@ namespace BlueprintManual
             db.RAMCacheRefreshInterval = TimeSpan.FromSeconds(5);
             using (db)
             {
-                db.RegisterEntity<Product>();
+                db.RegisterEntities(typeof(Product));
 
                 // Step 4 - Insert sample iPhones into the database.
                 InsertProductsToDatabase();
@@ -270,13 +270,13 @@ The refresh interval configures polling while the database is active. This conso
 
 ## Register entity contracts
 
-Use `database.RegisterEntity<Product>()` to add a contract. The equivalent overload is `database.RegisterEntity(typeof(Product))`; these are alternative forms of the same registration.
+Use `database.RegisterEntities(typeof(Product))` for one contract. Pass all startup types to the same call, individually or as a collection, to synchronize the schema and load the RAM tables once.
 
 Each contract must be a public, non-sealed class deriving from `BlueprintEntityDB` or `BlueprintEntityRAM`, marked with `[Entity]`. Related entity contracts are discovered from registered contracts; Blueprint does not scan all loaded assemblies for entities.
 
 Registration performs provider work immediately. With SQL Server, it synchronizes the schema and loads every discovered `BlueprintEntityRAM` table, including its translations, before returning. Related DB entities remain SQL-backed. Repeating registration for the same type synchronizes again without adding a duplicate registration.
 
-New contracts can also be registered through `database` after database initialization. If synchronization or cache loading fails, a newly added registration is removed and the previous active model and cache remain available. This does not mean every SQL Server configuration change is undone; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) for details.
+New contracts can also be registered after initialization. If synchronization or cache loading fails, Blueprint removes the new registrations in that batch and retains the previous active model and cache. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) for SQL-side effects.
 
 ## Shared properties and services
 
@@ -285,7 +285,7 @@ New contracts can also be registered through `database` after database initializ
 | `Name` | Gets the configured database name. It has no setter. |
 | `ConnectionString` | Gets the provider's connection settings. It has no setter; SQL Server stores the connection string with the configured database name. |
 | `RAMCacheRefreshInterval` | Gets or sets the interval for checking external changes to RAM-cached data. The default is one second. |
-| `RegisterEntity<TEntity>()` / `RegisterEntity(Type)` | Registers a contract and synchronizes the provider's model, schema, and optional cache. |
+| `RegisterEntities(params IEnumerable<Type> entityTypes)` | Registers the supplied contracts and synchronizes the schema and RAM cache once per nonempty call. |
 | `Languages` | Gets the independent, read-only language configuration. |
 | `Dispose()` | Clears the active database, releases resources, and prevents further data operations. |
 
@@ -299,7 +299,7 @@ Use the database for configuration, registration, and lifetime management. Creat
 
 Although `BlueprintDatabase` exposes `Create<TEntity>()`, direct use of this helper belongs to Blueprint's implementation. The former `Collection<TEntity>()` helper has been removed; queries and writes are accessed through the Entity API. Applications, demos, and tests use the Entity API. Import `Blueprint.Entities` in files using its static extensions.
 
-Entities returned by queries are independent instances without permanent tracking. Changing a property does not save it automatically; call the appropriate Entity method. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial) and [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD).
+Entities returned by queries are independent instances without permanent tracking. Changing a property does not save it automatically; call the appropriate Entity method. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial) and [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud).
 
 ## Execute SQL commands
 

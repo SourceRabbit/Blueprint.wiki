@@ -24,6 +24,7 @@ Select an annotation to jump to its description, example, and usage notes. The b
 | [InverseProperty](#inverseproperty) | `System.ComponentModel.DataAnnotations.Schema` | Pairs a navigation with the corresponding navigation on the other entity. |
 | [Precision](#precision) | `Microsoft.EntityFrameworkCore` | Sets decimal precision and scale. |
 | [DefaultValue](#defaultvalue) | `System.ComponentModel` | Configures a SQL default for the column. |
+| [DefaultValueSql](#defaultvaluesql) | `Blueprint.Entities.Annotations` | Uses a SQL expression as the column default. |
 | [ReadOnly](#readonly) | `System.ComponentModel` | Allows an initial value but rejects later changes when saving. |
 
 Caching is selected by deriving the entity class from `BlueprintEntityRAM`; the former `[RAMCached]` annotation has been removed. `AutoInclude` never enables caching for a `BlueprintEntityDB` class. See [AutoInclude data sources](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#autoinclude-data-sources).
@@ -210,7 +211,7 @@ public string DisplayLabel
 }
 ```
 
-The example stores `Code` and `Name` but creates no column for `DisplayLabel`. An implemented `NotMapped` getter can omit a setter. Evaluate such getters after materializing results; neither SQL translation nor RAM query eligibility is guaranteed for an unmapped property. See [Query limits](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD#query-limits-and-cached-entities).
+The example stores `Code` and `Name` but creates no column for `DisplayLabel`. An implemented `NotMapped` getter can omit a setter. Evaluate such getters after materializing results; neither SQL translation nor RAM query eligibility is guaranteed for an unmapped property. See [Query limits](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#query-limits-and-cached-entities).
 
 ### ForeignKey
 
@@ -281,6 +282,10 @@ public abstract int SortOrder { get; set; }
 
 This declares a SQL default of 10. It does not initialize `SortOrder` to 10 when `Create()` returns an object; the database default applies when an insert uses the generated default. Assign values explicitly when needed before saving. A default can also support adding a required column to an existing table; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization#supported-changes).
 
+### DefaultValueSql
+
+Use `[DefaultValueSql("SYSUTCDATETIME()")]` on a `DateTime` property to let SQL Server supply the UTC timestamp when an insert omits the column. The Entity API reads the generated value back after insertion. Set the column precision with `[Column(TypeName = "datetime2(0)")]` for whole seconds. On a populated table, adding a required column this way gives existing rows the default value at migration time. Use either `DefaultValueSql` or `DefaultValue` on a property.
+
 ### ReadOnly
 
 Use `[ReadOnly(true)]` to permit an initial stored value but reject subsequent changes when saving through Blueprint:
@@ -294,7 +299,7 @@ Assign `Code` before insertion. The C# setter remains accessible, but changing a
 
 ## Example contract
 
-This separate contract demonstrates common annotations. Register it with `database.RegisterEntity<Category>()` before using `Category.Create()` or querying it.
+This separate contract demonstrates common annotations. Register it with `database.RegisterEntities(typeof(Category))` before using `Category.Create()` or querying it.
 
 ```csharp
 using Blueprint.Entities.Annotations;

@@ -134,4 +134,4 @@ Adding a language may add SQL columns during registration. A new required transl
 
 ## Related topics
 
-[Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization)
+[Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization)

@@ -21,8 +21,10 @@ Import `Blueprint.Entities` and `Blueprint.Entities.Annotations`. Keep the full 
 
 ```csharp
 database.RAMCacheRefreshInterval = TimeSpan.FromSeconds(2);
-database.RegisterEntity<Product>();
+database.RegisterEntities(typeof(Product));
 ```
+
+When startup collects types from several modules, pass the complete collection to `database.RegisterEntities(entityTypes)`. Each nonempty call rebuilds the RAM cache, so separate calls can read the same table repeatedly.
 
 Registration loads **every row and every translation** of every discovered `BlueprintEntityRAM` contract before returning, including RAM entities discovered through relationships. Related `BlueprintEntityDB` tables remain in SQL. There is no lazy first-query loading, row limit, eviction policy, or automatic memory cap. A filtered query does not reduce the amount of data held by the cache. Choose tables whose complete contents fit your memory and startup budget.
 
@@ -96,7 +98,7 @@ int count = Product.Where(item => item.Price >= 50m).Count();
 
 Eligible queries use LINQ over an in-memory snapshot. This can differ from SQL semantics, especially case sensitivity, culture-sensitive comparisons, null handling, and database collation. Do not assume a string comparison behaves identically on cached and uncached contracts.
 
-For explicit case/accent-insensitive title search, use [Contains with CompareOptions](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD#contains-with-case-and-accent-options), for example `item.Title.Contains(search, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace)`, with `Blueprint.Database.Queries` and `System.Globalization` imported. The overload runs directly on immutable strings in RAM, including filters used by counts, paging, and projections. SQL fallback translates that same overload to an explicit case/accent collation only after cache routing; it does not force an otherwise eligible cached query onto SQL. Existing string overloads remain unchanged. See the linked page for null rules, supported options, and linguistic-comparison limits.
+For explicit case/accent-insensitive title search, use [Contains with CompareOptions](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#contains-with-case-and-accent-options), for example `item.Title.Contains(search, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace)`, with `Blueprint.Database.Queries` and `System.Globalization` imported. The overload runs directly on immutable strings in RAM, including filters used by counts, paging, and projections. SQL fallback translates that same overload to an explicit case/accent collation only after cache routing; it does not force an otherwise eligible cached query onto SQL. Existing string overloads remain unchanged. See the linked page for null rules, supported options, and linguistic-comparison limits.
 
 For `[Multilingual]` properties with `[FallbackToDefaultLanguage]`, both SQL and RAM reads use the default-language value when the selected translation is `null` or `""`. This also applies to cached filters, projections, counts, ordering, and paging. Whitespace-only translations are preserved. Cache snapshots retain the raw translations, so fallback does not change stored values or `CurrentLanguage`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities#default-language-fallback).
 
@@ -149,6 +151,8 @@ List<Product> products = Product.Where(item => item.Price >= 50m)
     .ToList();
 ```
 
+Ordering by a stored scalar on a direct `[AutoInclude]` reference to a RAM entity also supports selection before copying. For example, `OrderByDescending(product => product.VatCategory == null ? (decimal?)null : product.VatCategory.Rate).ThenBy(product => product.ID).Take(26)` reads each rate through the product's foreign key in the VAT category snapshot. Only the selected products are copied and receive their included relationships. Multilingual keys use the requested language and its configured fallback.
+
 `First`, `FirstOrDefault`, `Single`, and `SingleOrDefault` also select their result before copying, with or without a safe predicate. They return an independent entity with all its mapped data and translations. Empty `OrDefault` results remain null; `First`/`Single` still throw for missing results, and `Single`/`SingleOrDefault` still throw for multiple matches. The optimized path does not change the shared entity's language or return a shared mutable instance.
 
 The complete table is still cached. These optimizations reduce temporary entity copies, not retained cache size, and do not add lookup indexes: a predicate may still scan cached rows. Use a stable sort for paging. Unsupported query shapes, explicit-default overloads, and filters that cannot safely read shared values retain the existing protected-copy or SQL execution path. All optimizations are automatic and require no additional consumer API.
@@ -188,4 +192,4 @@ Preparation and validation queries run against SQL under the transaction. Uncomm
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)

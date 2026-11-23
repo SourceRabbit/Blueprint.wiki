@@ -71,7 +71,7 @@ The unique index on `BasketItem` allows only one row per `WebsiteUserID` and `Pr
 
 The following standalone `Program.cs` contains all five contracts and all helper methods. It adapts the test's `RunTest()` to `public static void Main()`, removes the `BlueprintTest` inheritance, and makes the shared fields and helpers static. Use this complete file once; the snippets in the walkthrough below explain excerpts from it.
 
-The example connects to local `SQLEXPRESS` and uses `MyEshopDatabase`, English, and Greek. Configure the connection for your environment using the [SQL Server guide](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase). Product's `BlueprintEntityRAM` base class also requires the [SQL Server caching setup](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#sql-server-requirements).
+The example connects to the default local SQL Server instance and uses `MyEshopDatabase`, English, and Greek. Configure the connection for your environment using the [SQL Server guide](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase). Product's `BlueprintEntityRAM` base class also requires the [SQL Server caching setup](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#sql-server-requirements).
 
 Each execution inserts three new sample products and a new user, then purchases the iPhone 15 inserted by that execution. The tutorial does not reuse an existing customer or deduplicate SKUs. Prices and quantities are demonstration values.
 
@@ -105,7 +105,7 @@ namespace BlueprintManual
         public static void Main()
         {
             // Step 1 - Configure the database connection.
-            string sqlServerConnectionString = "Server=.\\SQLEXPRESS;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
+            string sqlServerConnectionString = "Server=.;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
 
             // Step 2 - Initialize the languages used by the application.
             // The default language has no suffix and is used for all non-multilingual columns.
@@ -122,11 +122,7 @@ namespace BlueprintManual
             using (db)
             {
                 // Register the entities used by the shop.
-                db.RegisterEntity<Product>();
-                db.RegisterEntity<WebsiteUser>();
-                db.RegisterEntity<BasketItem>();
-                db.RegisterEntity<Order>();
-                db.RegisterEntity<OrderItem>();
+                db.RegisterEntities(typeof(Product), typeof(WebsiteUser), typeof(BasketItem), typeof(Order), typeof(OrderItem));
 
                 fDatabase = db;
 
@@ -413,11 +409,7 @@ languages.Add(fGreekLanguage);
 Inside `using (db)`, register the contracts and keep the database reference for transactions:
 
 ```csharp
-db.RegisterEntity<Product>();
-db.RegisterEntity<WebsiteUser>();
-db.RegisterEntity<BasketItem>();
-db.RegisterEntity<Order>();
-db.RegisterEntity<OrderItem>();
+db.RegisterEntities(typeof(Product), typeof(WebsiteUser), typeof(BasketItem), typeof(Order), typeof(OrderItem));
 
 fDatabase = db;
 ```
@@ -729,4 +721,4 @@ Keep transaction callbacks synchronous and use the queued operations. Do not sta
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching)

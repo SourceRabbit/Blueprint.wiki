@@ -4,14 +4,16 @@ Contributing.md
 Database-BlueprintDatabase.md
 Database-EShopCheckoutTutorial.md
 Database-MySqlServer.md
-Database-QueriesAndCRUD.md
 Database-QueryExecutors.md
 Database-RAMCaching.md
 Database-SchemaSynchronization.md
 Database-SqlDatabase.md
 Database-Transactions.md
 Entitites-BlueprintEntity.md
+Entitites-BlueprintEntityDB.md
+Entitites-BlueprintEntityRAM.md
 Entitites-DataAnnotations.md
+Entitites-EntityTriggers.md
 Entitites-MultilingualEntities.md
 Entitites-Relationships.md
 GettingStarted.md

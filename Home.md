@@ -10,12 +10,13 @@ This manual describes the consumer API available in this repository. Examples ta
 
 ## Entities
 
-- [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity): the shared entity base class, inherited properties, and common Entity API.
-  - [BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#blueprintentitydb): entities that read from and persist to SQL.
-  - [BlueprintEntityRAM](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#blueprintentityram): SQL-persisted entities with RAM reads and Change Tracking synchronization.
+- [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity) describes the entity contract, inherited properties, and shared Entity API.
+  - [BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntityDB) reads from and writes to SQL.
+  - [BlueprintEntityRAM](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntityRAM) serves eligible queries from RAM and uses SQL Server Change Tracking to synchronize the cache.
 - [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations): configure fields, indexes, generated values, and concurrency tokens.
   - [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships): define foreign keys, reference properties, inverse collections, and automatic loading.
   - [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities): configure languages and read or update translations.
+- [Entity Triggers](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers) shows how to maintain counts and calculated values from C# entity declarations.
 
 ## Blueprint Database
 
@@ -26,7 +27,6 @@ This manual describes the consumer API available in this repository. Examples ta
   - [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization): understand which database changes registration applies automatically.
 - Reading and Writing Data
   - [Query Executors](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueryExecutors): the shared LINQ API and per-entity DB/RAM execution, including mixed AutoInclude graphs.
-  - [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD): filter, sort, page, insert, update, and delete.
   - [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions): group writes, prepare operations, validate before commit, and handle rollback or cancellation.
 - Caching
   - [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching): cache selected tables and synchronize committed SQL changes.

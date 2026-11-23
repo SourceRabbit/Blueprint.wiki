@@ -39,7 +39,7 @@ Register entities before running a task that accesses them. Keep the manager ins
 ```csharp
 using (BlueprintDatabase database = new SqlDatabase("MyEshopDatabase", sqlServerConnectionString, languages))
 {
-    database.RegisterEntity<Product>();
+    database.RegisterEntities(typeof(Product));
     using (BackgroundTasksManager manager = new BackgroundTasksManager())
     {
         manager.TaskFailed += (failedTask, exception) =>
@@ -116,4 +116,4 @@ Keep work inside the synchronous `Run()` call. Do not implement `async void Run(
 
 ## Related topics
 
-[Database lifetime](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase#application-lifetime) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueriesAndCRUD) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)
+[Database lifetime](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase#application-lifetime) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)
