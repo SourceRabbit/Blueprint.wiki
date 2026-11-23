@@ -9,6 +9,9 @@ Database-RAMCaching.md
 Database-SchemaSynchronization.md
 Database-SqlDatabase.md
 Database-Transactions.md
+Email-BlueprintEmail.md
+Email-BlueprintEmailSender.md
+Email-SMTPEmailSender.md
 Entitites-BlueprintEntity.md
 Entitites-BlueprintEntityDB.md
 Entitites-BlueprintEntityRAM.md

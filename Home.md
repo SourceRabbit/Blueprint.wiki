@@ -1,8 +1,12 @@
 # Blueprint User Manual
 
+<img src="https://raw.githubusercontent.com/SourceRabbit/Blueprint/main/Assets/BlueprintLogo.png" alt="Blueprint logo" width="120" align="left">
+
 Blueprint is a backend application framework for .NET, **designed to provide a stable, consistent API across different underlying technologies**. Applications interact with Blueprint’s contracts and services, allowing infrastructure choices to evolve independently of business logic.
 
 This manual describes the consumer API available in this repository. Examples target **.NET 10 and C# 14**. Start with [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) to add Blueprint to your project, then follow [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial) for a complete application example.
+
+<br clear="left">
 
 ## Getting Started
 
@@ -36,6 +40,15 @@ This manual describes the consumer API available in this repository. Examples ta
 ## Background Tasks
 
 - [Background Tasks](https://github.com/SourceRabbit/Blueprint/wiki/BackgroundTasks): register work, use interval or daily schedules, and control execution.
+
+## Email
+
+- **Messages**
+  - [BlueprintEmail](https://github.com/SourceRabbit/Blueprint/wiki/Email-BlueprintEmail) describes the sender address, recipients, subject, and body of a message.
+  - [BlueprintEmailAttachment](https://github.com/SourceRabbit/Blueprint/wiki/Email-BlueprintEmail#blueprintemailattachment) describes an attached file, its contents, and its MIME type.
+- **Senders**
+  - [BlueprintEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email-BlueprintEmailSender) defines the shared methods for synchronous and asynchronous email submission.
+  - [SMTPEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email-SMTPEmailSender) covers SMTP connection settings, authentication, and sending an invoice by email.
 
 ## Log
 
