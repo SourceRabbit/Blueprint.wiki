@@ -19,9 +19,14 @@ Entitites-DataAnnotations.md
 Entitites-EntityTriggers.md
 Entitites-MultilingualEntities.md
 Entitites-Relationships.md
+FileSystem-BlueprintFileSystem.md
+FileSystem-FtpFileSystem.md
+FileSystem-LocalFileSystem.md
 GettingStarted.md
 Home.md
 Log-BlueprintLog.md
 Log-MySqlLog.md
 Log-SqlLog.md
+Storage-FileStorage.md
+Storage-LocalFileStorage.md
 Troubleshooting.md

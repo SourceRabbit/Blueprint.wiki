@@ -12,7 +12,7 @@ This manual describes the consumer API available in this repository. Examples ta
 
 - [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted): install Blueprint from NuGet or use the DLL and PDB from the latest GitHub release.
 
-## Entities
+## Blueprint Entities
 
 - [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity) describes the entity contract, inherited properties, and shared Entity API.
   - [BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntityDB) reads from and writes to SQL.
@@ -37,11 +37,22 @@ This manual describes the consumer API available in this repository. Examples ta
 - Tutorials
   - [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial): create a website user, add an iPhone to the basket, and complete checkout with a transaction that saves the order, reduces stock, and clears the basket.
 
+## Blueprint File System
+
+- [BlueprintFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-BlueprintFileSystem) defines the shared file and directory operations and resolves public URLs.
+  - [LocalFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-LocalFileSystem) stores files on disk under a configured directory.
+  - [FtpFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-FtpFileSystem) stores files on an FTP server and uses one session per batch.
+
+## Blueprint File Storage
+
+- [FileStorage](https://github.com/SourceRabbit/Blueprint/wiki/Storage-FileStorage) defines how to save file bytes with a size limit and optional extension restrictions.
+  - [LocalFileStorage](https://github.com/SourceRabbit/Blueprint/wiki/Storage-LocalFileStorage) saves files on disk under names derived from their SHA-256 hash and timestamp, and returns their public URLs.
+
 ## Background Tasks
 
 - [Background Tasks](https://github.com/SourceRabbit/Blueprint/wiki/BackgroundTasks): register work, use interval or daily schedules, and control execution.
 
-## Email
+## Blueprint Email
 
 - **Messages**
   - [BlueprintEmail](https://github.com/SourceRabbit/Blueprint/wiki/Email-BlueprintEmail) describes the sender address, recipients, subject, and body of a message.
@@ -50,7 +61,7 @@ This manual describes the consumer API available in this repository. Examples ta
   - [BlueprintEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email-BlueprintEmailSender) defines the shared methods for synchronous and asynchronous email submission.
   - [SMTPEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email-SMTPEmailSender) covers SMTP connection settings, authentication, and sending an invoice by email.
 
-## Log
+## Blueprint Log
 
 - [BlueprintLog](https://github.com/SourceRabbit/Blueprint/wiki/Log-BlueprintLog): understand the abstract `BlueprintLog` API, log levels, results, and available or planned implementations.
   - [SqlLog](https://github.com/SourceRabbit/Blueprint/wiki/Log-SqlLog): log provider for Microsoft SQL Server.
