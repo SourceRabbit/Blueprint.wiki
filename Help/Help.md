@@ -8,4 +8,4 @@
   - [Reporting a reproducible problem](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting#reporting-a-reproducible-problem)
   - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting#related-topics)
 
-[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing) · [Wiki home](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing) · [Wiki home](https://github.com/SourceRabbit/Blueprint/wiki/Home)

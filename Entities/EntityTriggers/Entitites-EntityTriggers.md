@@ -7,12 +7,12 @@ Declare a trigger in C# when a stored value must stay in sync with other rows or
 - [BlueprintEntityTrigger](#blueprintentitytrigger)
   - [Declare a trigger](#declare-a-trigger)
 - [Prepared Triggers](#prepared-triggers)
-  - [PreparedTrigger_MaintainCount](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainCount) counts related rows, such as products per brand.
-  - [PreparedTrigger_MaintainHierarchyLevel](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainHierarchyLevel) maintains the depth of each row in a tree.
-  - [PreparedTrigger_MaintainValue](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValue) stores a calculated decimal value, such as a price with VAT.
-  - [PreparedTrigger_MaintainValueHistory](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValueHistory) records daily changes to a stored value.
-  - [PreparedTrigger_MaintainParentMinimum](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainParentMinimum) stores the minimum of dated child values on the parent.
-  - [PreparedTrigger_MaintainFirstValue](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainFirstValue) copies a value from the first child row in sort order.
+  - [PreparedTrigger_MaintainCount](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainCount) counts related rows, such as products per brand.
+  - [PreparedTrigger_MaintainHierarchyLevel](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainHierarchyLevel) maintains the depth of each row in a tree.
+  - [PreparedTrigger_MaintainValue](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainValue) stores a calculated decimal value, such as a price with VAT.
+  - [PreparedTrigger_MaintainValueHistory](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainValueHistory) records daily changes to a stored value.
+  - [PreparedTrigger_MaintainParentMinimum](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainParentMinimum) stores the minimum of dated child values on the parent.
+  - [PreparedTrigger_MaintainFirstValue](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainFirstValue) copies a value from the first child row in sort order.
 
 ## BlueprintEntityTrigger
 
@@ -48,8 +48,8 @@ The `Blueprint.Entities.Triggers.PreparedTriggers` namespace contains the built-
 
 ### Registration and existing rows
 
-Registration creates missing triggers. The count, first-value, hierarchy-level, calculated-value and parent minimum rules also populate existing rows when they install. The value-history rule begins recording with the first qualifying change after installation. Prepared triggers also support explicit `Install(database)` calls for registered entities. Manage any trigger already present in the database with an explicit SQL migration when its definition needs to change. [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SchemaSynchronization)
+Registration creates missing triggers. The count, first-value, hierarchy-level, calculated-value and parent minimum rules also populate existing rows when they install. The value-history rule begins recording with the first qualifying change after installation. Prepared triggers also support explicit `Install(database)` calls for registered entities. Manage any trigger already present in the database with an explicit SQL migration when its definition needs to change. [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization)
 
 ## Related topics
 
-[Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions)
+[Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions)

@@ -15,4 +15,4 @@ Register `Category` to install its trigger. The first installation calculates le
 
 A root has level zero. Inserting a node or changing its parent updates the depth of the affected subtree in the same transaction. Multi-row operations use the final parent relationships, including moves that affect overlapping subtrees. A cyclic change fails and rolls back. Ordinary edits to unrelated columns leave the levels in place.
 
-[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#declare-a-trigger)
+[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers#declare-a-trigger)

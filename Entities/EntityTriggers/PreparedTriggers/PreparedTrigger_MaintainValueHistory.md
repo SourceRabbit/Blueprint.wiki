@@ -24,4 +24,4 @@ For decimal values, add `minimumTarget: nameof(Lowest30DaysNetPrice)` and `minim
 
 A new source row has empty history and a null minimum until its watched value changes. The passage of time alone does not run this trigger.
 
-[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#declare-a-trigger)
+[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers#declare-a-trigger)

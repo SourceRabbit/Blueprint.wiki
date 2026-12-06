@@ -8,4 +8,4 @@
 - Report unrelated problems instead of automatically fixing them.
 - Explain what changed, which files were affected, and any behavior changes or considerations the user needs to know.
 
-[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing)
+[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing)

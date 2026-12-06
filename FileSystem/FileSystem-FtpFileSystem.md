@@ -56,4 +56,4 @@ For batch operations, pass the directory as `path` and supply individual file na
 
 ## Related topics
 
-[BlueprintFileSystem API](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-BlueprintFileSystem) · [LocalFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-LocalFileSystem) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/FileSystem/Ftp/FtpFileSystem.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[BlueprintFileSystem API](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-BlueprintFileSystem) · [LocalFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-LocalFileSystem) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/FileSystem/Ftp/FtpFileSystem.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)

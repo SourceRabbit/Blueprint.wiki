@@ -27,9 +27,9 @@ Select an annotation to jump to its description, example, and usage notes. The b
 | [DefaultValueSql](#defaultvaluesql) | `Blueprint.Entities.Annotations` | Uses a SQL expression as the column default. |
 | [ReadOnly](#readonly) | `System.ComponentModel` | Allows an initial value but rejects later changes when saving. |
 
-Caching is selected by deriving the entity class from `BlueprintEntityRAM`; the former `[RAMCached]` annotation has been removed. `AutoInclude` never enables caching for a `BlueprintEntityDB` class. See [AutoInclude data sources](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#autoinclude-data-sources).
+Caching is selected by deriving the entity class from `BlueprintEntityRAM`; the former `[RAMCached]` annotation has been removed. `AutoInclude` never enables caching for a `BlueprintEntityDB` class. See [AutoInclude data sources](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#autoinclude-data-sources).
 
-Blueprint does not run a general form-validation pipeline for every .NET validation attribute. Validate user input in your application; use [transaction validation](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions#validate-before-commit) for checks that must succeed before database commit.
+Blueprint does not run a general form-validation pipeline for every .NET validation attribute. Validate user input in your application; use [transaction validation](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions#validate-before-commit) for checks that must succeed before database commit.
 
 ## Reading the examples
 
@@ -61,7 +61,7 @@ public abstract class Category : BlueprintEntityDB
 }
 ```
 
-This contract maps to `catalog.Categories`. With `[Entity]` alone, the table name is the class name and the schema is `dbo`. Each registered class must declare its own annotation; it is not inherited from a base contract. The class must be public, non-sealed, and satisfy the [entity contract requirements](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#define-an-entity).
+This contract maps to `catalog.Categories`. With `[Entity]` alone, the table name is the class name and the schema is `dbo`. Each registered class must declare its own annotation; it is not inherited from a base contract. The class must be public, non-sealed, and satisfy the [entity contract requirements](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#define-an-entity).
 
 ### EntityIndex
 
@@ -77,7 +77,7 @@ public abstract class Product : BlueprintEntityDB
 }
 ```
 
-The example requires unique SKU values. Supply C# property names, such as `nameof(SKU)`, rather than physical column names. Pass several property names for a composite index, or apply the annotation more than once for separate indexes. Navigation and `NotMapped` properties cannot be indexed. Creating a unique index can fail if existing rows contain duplicates; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SchemaSynchronization).
+The example requires unique SKU values. Supply C# property names, such as `nameof(SKU)`, rather than physical column names. Pass several property names for a composite index, or apply the annotation more than once for separate indexes. Navigation and `NotMapped` properties cannot be indexed. Creating a unique index can fail if existing rows contain duplicates; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization).
 
 To index a multilingual property, select the stored translation explicitly. This declaration makes each non-null brand title unique in the configured default language (the language with an empty prefix).
 
@@ -102,7 +102,7 @@ Apply `[Multilingual]` to a mapped string property to store a separate value for
 public abstract string? Title { get; set; }
 ```
 
-`CurrentLanguage` selects the value read or assigned on an instance. Queries select a language through the Entity API. Abstract properties are supported; implemented multilingual properties require overridable accessors. Without fallback, a missing translation stays null or empty when read. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities) for language configuration and read/write examples.
+`CurrentLanguage` selects the value read or assigned on an instance. Queries select a language through the Entity API. Abstract properties are supported; implemented multilingual properties require overridable accessors. Without fallback, a missing translation stays null or empty when read. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) for language configuration and read/write examples.
 
 ### FallbackToDefaultLanguage
 
@@ -114,7 +114,7 @@ Combine `[FallbackToDefaultLanguage]` with `[Multilingual]` when a missing trans
 public abstract string? Title { get; set; }
 ```
 
-Fallback applies when the selected translation is null or `""`; whitespace is returned unchanged. It affects reads, including SQL and RAM predicates and projections, without changing the stored translation or `CurrentLanguage`. The default language is the configured language with an empty prefix. Registration rejects this annotation without `Multilingual`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#default-language-fallback).
+Fallback applies when the selected translation is null or `""`; whitespace is returned unchanged. It affects reads, including SQL and RAM predicates and projections, without changing the stored translation or `CurrentLanguage`. The default language is the configured language with an empty prefix. Registration rejects this annotation without `Multilingual`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities#default-language-fallback).
 
 ### AutoInclude
 
@@ -137,7 +137,7 @@ public abstract class Product : BlueprintEntityDB
 }
 ```
 
-In this example, reading a product reads its root from SQL and its brand through the RAM executor. Each related entity chooses its own executor, including nested includes; transactions read the entire graph from SQL. `AutoInclude` requests loading, not cascading writes or caching of DB entities. Include traversal stops when a type repeats on the same path. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships#load-related-data) and [Query Executors](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-QueryExecutors).
+In this example, reading a product reads its root from SQL and its brand through the RAM executor. Each related entity chooses its own executor, including nested includes; transactions read the entire graph from SQL. `AutoInclude` requests loading, not cascading writes or caching of DB entities. Include traversal stops when a type repeats on the same path. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships#load-related-data) and [Query Executors](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueryExecutors).
 
 ## .NET and EF Core annotations
 
@@ -225,7 +225,7 @@ public string DisplayLabel
 }
 ```
 
-The example stores `Code` and `Name` but creates no column for `DisplayLabel`. An implemented `NotMapped` getter can omit a setter. Evaluate such getters after materializing results; neither SQL translation nor RAM query eligibility is guaranteed for an unmapped property. See [Query limits](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#query-limits-and-cached-entities).
+The example stores `Code` and `Name` but creates no column for `DisplayLabel`. An implemented `NotMapped` getter can omit a setter. Evaluate such getters after materializing results; neither SQL translation nor RAM query eligibility is guaranteed for an unmapped property. See [Query limits](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#query-limits-and-cached-entities).
 
 ### ForeignKey
 
@@ -248,7 +248,7 @@ public abstract class Product : BlueprintEntityDB
 }
 ```
 
-Here `ManufacturerID` points to `Brand.ID`. Without the annotation, Blueprint expects the navigation name followed by `ID`, which would be `BrandID`. A nullable key represents an optional relationship; use a non-nullable `long` for a required one. The annotation defines the relationship; add `AutoInclude` when it should load automatically. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships).
+Here `ManufacturerID` points to `Brand.ID`. Without the annotation, Blueprint expects the navigation name followed by `ID`, which would be `BrandID`. A nullable key represents an optional relationship; use a non-nullable `long` for a required one. The annotation defines the relationship; add `AutoInclude` when it should load automatically. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships).
 
 ### InverseProperty
 
@@ -294,7 +294,7 @@ Use `[DefaultValue(value)]` to configure a database default for a column:
 public abstract int SortOrder { get; set; }
 ```
 
-This declares a SQL default of 10. It does not initialize `SortOrder` to 10 when `Create()` returns an object; the database default applies when an insert uses the generated default. Assign values explicitly when needed before saving. A default can also support adding a required column to an existing table; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SchemaSynchronization#supported-changes).
+This declares a SQL default of 10. It does not initialize `SortOrder` to 10 when `Create()` returns an object; the database default applies when an insert uses the generated default. Assign values explicitly when needed before saving. A default can also support adding a required column to an existing table; see [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization#supported-changes).
 
 ### DefaultValueSql
 
@@ -361,9 +361,9 @@ For ordinary reference properties, nullable reference annotations affect whether
 
 For multilingual properties, use an explicit `[Required]` only when **every configured translation** must exist. A non-nullable C# reference annotation alone does not require all translations. Length, precision, and column options apply to the generated language columns.
 
-Use `[FallbackToDefaultLanguage]` on a mapped `[Multilingual]` string to opt into default-language fallback for `null` and `""`. Whitespace remains unchanged. Fallback affects reads in SQL and RAM cache; writes still target the selected translation and `[Required]` continues to constrain stored values. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#default-language-fallback) for examples and query behavior.
+Use `[FallbackToDefaultLanguage]` on a mapped `[Multilingual]` string to opt into default-language fallback for `null` and `""`. Whitespace remains unchanged. Fallback affects reads in SQL and RAM cache; writes still target the selected translation and `[Required]` continues to constrain stored values. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities#default-language-fallback) for examples and query behavior.
 
-`DefaultValue` defines a database default; it is not a general initializer for an object returned by `Create()`. Assign values the application needs explicitly. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SchemaSynchronization) for adding required fields to populated tables.
+`DefaultValue` defines a database default; it is not a general initializer for an object returned by `Create()`. Assign values the application needs explicitly. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization) for adding required fields to populated tables.
 
 ## Read-only and computed properties
 
@@ -381,4 +381,4 @@ A static predicate delete such as `Product.Delete(item => item.ID == productID)`
 
 ## Related topics
 
-[EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SchemaSynchronization) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions)
+[EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions)

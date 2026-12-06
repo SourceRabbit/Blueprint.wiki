@@ -16,4 +16,4 @@ Pass the location returned by `Save` to `Delete(string path)`. The method delete
 
 ## Related topics
 
-[LocalFileStorage](https://github.com/SourceRabbit/Blueprint/wiki/Storage/Storage-LocalFileStorage) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/Storage/Files/FileStorage.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[LocalFileStorage](https://github.com/SourceRabbit/Blueprint/wiki/Storage-LocalFileStorage) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/Storage/Files/FileStorage.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)

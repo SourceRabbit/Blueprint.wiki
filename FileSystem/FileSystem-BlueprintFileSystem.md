@@ -6,8 +6,8 @@
 
 | Provider | Storage |
 | --- | --- |
-| [LocalFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-LocalFileSystem) | A directory on the machine running the application. |
-| [FtpFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-FtpFileSystem) | A directory on an FTP server, with an optional explicit TLS connection. |
+| [LocalFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-LocalFileSystem) | A directory on the machine running the application. |
+| [FtpFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-FtpFileSystem) | A directory on an FTP server, with an optional explicit TLS connection. |
 
 ## Storage paths and public URLs
 
@@ -35,4 +35,4 @@ Both constructors require a `publicBaseURL`. Supply the absolute HTTP or HTTPS d
 
 ## Related topics
 
-[LocalFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-LocalFileSystem) · [FtpFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-FtpFileSystem) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/FileSystem/BlueprintFileSystem.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[LocalFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-LocalFileSystem) · [FtpFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-FtpFileSystem) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/FileSystem/BlueprintFileSystem.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)

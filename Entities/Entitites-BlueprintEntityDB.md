@@ -1,6 +1,6 @@
 # BlueprintEntityDB
 
-`BlueprintEntityDB` is the base class for entities that read from and write to SQL Server. Applications use the shared Entity API on the registered type, for example `Product.SingleOrDefault(...)`. See [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity).
+`BlueprintEntityDB` is the base class for entities that read from and write to SQL Server. Applications use the shared Entity API on the registered type, for example `Product.SingleOrDefault(...)`. See [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity).
 
 ## When to use BlueprintEntityDB
 
@@ -27,7 +27,7 @@ public abstract class Product : BlueprintEntityDB
 }
 ```
 
-Register the contract during startup, using the application's initialized `BlueprintDatabase`. Registration prepares the table and index. Product rows are read when a query executes. See [SQL Server setup](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase#register-entity-contracts).
+Register the contract during startup, using the application's initialized `BlueprintDatabase`. Registration prepares the table and index. Product rows are read when a query executes. See [SQL Server setup](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase#register-entity-contracts).
 
 ```csharp
 database.RegisterEntities(typeof(Product));
@@ -46,8 +46,8 @@ if (product != null)
 }
 ```
 
-`SingleOrDefault` executes the lookup in SQL. Assigning `Price` changes the object in memory, and `Update` writes its mapped values to SQL. If the SKU is absent, the example skips the write. For filtering, paging, inserts, and deletes, see [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud).
+`SingleOrDefault` executes the lookup in SQL. Assigning `Price` changes the object in memory, and `Update` writes its mapped values to SQL. If the SKU is absent, the example skips the write. For filtering, paging, inserts, and deletes, see [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud).
 
 ## Related entities
 
-Suppose a DB-backed `Product` includes a `Category` derived from `BlueprintEntityRAM` through `[AutoInclude]`. Outside a transaction, Blueprint reads the product from SQL and loads the category from its RAM snapshot. A DB-backed product included by a RAM entity still comes from SQL. Inside a Blueprint transaction, both come from SQL. See the [Product and Category relationship example](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-QueryExecutors#a-db-product-with-a-ram-category) and the [BlueprintEntityRAM guide](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM).
+Suppose a DB-backed `Product` includes a `Category` derived from `BlueprintEntityRAM` through `[AutoInclude]`. Outside a transaction, Blueprint reads the product from SQL and loads the category from its RAM snapshot. A DB-backed product included by a RAM entity still comes from SQL. Inside a Blueprint transaction, both come from SQL. See the [Product and Category relationship example](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueryExecutors#a-db-product-with-a-ram-category) and the [BlueprintEntityRAM guide](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntityRAM).

@@ -47,4 +47,4 @@ Writes go directly to the final names. An interrupted write can leave a partial 
 
 ## Related topics
 
-[BlueprintFileSystem API](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-BlueprintFileSystem) · [FtpFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem/FileSystem-FtpFileSystem) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/FileSystem/Local/LocalFileSystem.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[BlueprintFileSystem API](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-BlueprintFileSystem) · [FtpFileSystem](https://github.com/SourceRabbit/Blueprint/wiki/FileSystem-FtpFileSystem) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/FileSystem/Local/LocalFileSystem.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)

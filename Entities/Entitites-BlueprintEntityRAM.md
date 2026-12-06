@@ -1,10 +1,10 @@
 # BlueprintEntityRAM
 
-`BlueprintEntityRAM` is the base class for SQL-persisted entities that serve eligible queries from an in-memory snapshot. Select it by inheritance, directly or through an intermediate class. Its public query and write methods are documented in the [shared Entity API](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#method-index).
+`BlueprintEntityRAM` is the base class for SQL-persisted entities that serve eligible queries from an in-memory snapshot. Select it by inheritance, directly or through an intermediate class. Its public query and write methods are documented in the [shared Entity API](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#method-index).
 
 ## When to use BlueprintEntityRAM
 
-A category list displayed throughout a storefront is a good candidate when it changes infrequently and readers can tolerate a delay before seeing external edits. Budget memory and startup time for the entire table, including every configured translation. A query that displays only twenty categories still uses a cache containing all categories. For a large table usually queried by a single key, consider [BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityDB).
+A category list displayed throughout a storefront is a good candidate when it changes infrequently and readers can tolerate a delay before seeing external edits. Budget memory and startup time for the entire table, including every configured translation. A query that displays only twenty categories still uses a cache containing all categories. For a large table usually queried by a single key, consider [BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntityDB).
 
 ## Define and register a RAM entity
 
@@ -37,7 +37,7 @@ With `System.Linq` and `System.Collections.Generic` imported, this query reads t
 List<Category> categories = Category.Where(item => item.Title != null).OrderBy(item => item.Title).ThenBy(item => item.ID).Take(20).ToList();
 ```
 
-Queries that need SQL-specific operations, such as `EF.Functions.Like`, go to SQL Server. A relationship loaded through `[AutoInclude]` uses the related entity's own read source. Inside a Blueprint transaction the entire query, including related entities, reads from SQL so it can see the transaction's uncommitted writes. See [query support and SQL fallback](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#queries-and-sql-fallback).
+Queries that need SQL-specific operations, such as `EF.Functions.Like`, go to SQL Server. A relationship loaded through `[AutoInclude]` uses the related entity's own read source. Inside a Blueprint transaction the entire query, including related entities, reads from SQL so it can see the transaction's uncommitted writes. See [query support and SQL fallback](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#queries-and-sql-fallback).
 
 ## Write and refresh
 
@@ -56,4 +56,4 @@ if (category != null)
 
 ## Cache configuration
 
-`database.RAMCacheRefreshInterval` controls how often each application instance checks for changes. The default is one second. A refresh can take longer if SQL Server is busy or a query is blocked. See [SQL Server requirements and permissions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#sql-server-requirements), [running on multiple servers](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#running-on-multiple-servers), and [refresh failures](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#refresh-failures-and-lifecycle).
+`database.RAMCacheRefreshInterval` controls how often each application instance checks for changes. The default is one second. A refresh can take longer if SQL Server is busy or a query is blocked. See [SQL Server requirements and permissions](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#sql-server-requirements), [running on multiple servers](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#running-on-multiple-servers), and [refresh failures](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#refresh-failures-and-lifecycle).

@@ -42,4 +42,4 @@ Pass the exact URL returned by `Save` to `Delete`. The provider resolves it bene
 
 ## Related topics
 
-[FileStorage and validation](https://github.com/SourceRabbit/Blueprint/wiki/Storage/Storage-FileStorage) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/Storage/Files/LocalFileStorage.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[FileStorage and validation](https://github.com/SourceRabbit/Blueprint/wiki/Storage-FileStorage) · [Class source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint/Storage/Files/LocalFileStorage.cs) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)

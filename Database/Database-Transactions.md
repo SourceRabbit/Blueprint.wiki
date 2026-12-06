@@ -32,7 +32,7 @@ For execution rules, see [commit, rollback, and reuse](#commit-rollback-and-reus
 
 ## Reading the examples
 
-Examples are independent and assume an initialized `BlueprintDatabase` named `database`, with the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#define-a-contract) registered on that active database. IDs such as `productID` are supplied by the application. Where an example uses `addedProduct` without creating it, supply a new product created through `Product.Create()`, with ID zero and its required values assigned. Use unique SKUs when inserting again.
+Examples are independent and assume an initialized `BlueprintDatabase` named `database`, with the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#define-a-contract) registered on that active database. IDs such as `productID` are supplied by the application. Where an example uses `addedProduct` without creating it, supply a new product created through `Product.Create()`, with ID zero and its required values assigned. Use unique SKUs when inserting again.
 
 Use these imports as needed:
 
@@ -159,7 +159,7 @@ transaction.AddDelete(product);
 await database.TransactionFactory.ExecuteTransactionAsync(transaction);
 ```
 
-This method takes an entity, not a predicate. It requires a positive ID and fails during execution if the row is missing or its concurrency token no longer matches. Queue dependent deletes before parent deletes; related entities are not deleted implicitly. See [Concurrency](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#concurrency).
+This method takes an entity, not a predicate. It requires a positive ID and fails during execution if the row is missing or its concurrency token no longer matches. Queue dependent deletes before parent deletes; related entities are not deleted implicitly. See [Concurrency](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations#concurrency).
 
 ### AddDeleteRange
 
@@ -178,7 +178,7 @@ Pass distinct stored rows with positive IDs. Each nonempty range uses one `SaveC
 
 ## Insert, update, and delete together
 
-This example assumes the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#define-a-contract), an active `database`, and two different existing IDs supplied by the application.
+This example assumes the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#define-a-contract), an active `database`, and two different existing IDs supplied by the application.
 
 ```csharp
 using Blueprint.Entities;
@@ -205,7 +205,7 @@ The reads in this example happen **before** execution. When reads must share the
 
 `AddInsert`, `AddUpdate`, and `AddDelete` only register operations. They retain entity references, not copies of values at registration time. Finish editing before submission and do not change those objects while execution is pending.
 
-Operations run in registration order. Each entity must come from the active registered model. Updates and deletes require a positive ID and fail if the target row is missing. Navigation graphs are not saved implicitly; add every intended write. Insert parents before children, and delete children before parents. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships#insert-a-parent-and-child-together).
+Operations run in registration order. Each entity must come from the active registered model. Updates and deletes require a positive ID and fail if the target row is missing. Navigation graphs are not saved implicitly; add every intended write. Insert parents before children, and delete children before parents. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships#insert-a-parent-and-child-together).
 
 ## Validate before commit
 
@@ -390,4 +390,4 @@ This applies to both `BlueprintEntityDB` and `BlueprintEntityRAM`, including the
 
 ## Related topics
 
-[Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#concurrency) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching)
+[Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations#concurrency) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching)

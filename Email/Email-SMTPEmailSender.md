@@ -1,6 +1,6 @@
 # SMTPEmailSender
 
-`SMTPEmailSender` implements the synchronous `Send` and asynchronous `SendAsync` methods of [BlueprintEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email/Email-BlueprintEmailSender). Each call opens an SMTP connection and completes when the server accepts the message. Connection, authentication, and submission errors propagate to the caller.
+`SMTPEmailSender` implements the synchronous `Send` and asynchronous `SendAsync` methods of [BlueprintEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email-BlueprintEmailSender). Each call opens an SMTP connection and completes when the server accepts the message. Connection, authentication, and submission errors propagate to the caller.
 
 ## Send a message
 
@@ -28,7 +28,7 @@ static async Task SendInvoiceAsync(string host, NetworkCredential credentials, s
 }
 ```
 
-For synchronous submission, call `sender.Send(email)`. For examples of plain text, HTML, copy recipients, and attachments, see [BlueprintEmail](https://github.com/SourceRabbit/Blueprint/wiki/Email/Email-BlueprintEmail).
+For synchronous submission, call `sender.Send(email)`. For examples of plain text, HTML, copy recipients, and attachments, see [BlueprintEmail](https://github.com/SourceRabbit/Blueprint/wiki/Email-BlueprintEmail).
 
 ## Connection settings
 

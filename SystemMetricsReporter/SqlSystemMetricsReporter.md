@@ -1,10 +1,10 @@
 # SqlSystemMetricsReporter
 
-`SqlSystemMetricsReporter` is the SQL Server implementation of [BlueprintSystemMetricsReporter](https://github.com/SourceRabbit/Blueprint/wiki/SystemMetricsReporter/BlueprintSystemMetricsReporter) in the `Blueprint.SystemMetricsReporter.Sql` namespace. Create the reporter with the unqualified name of a table in `dbo` and a positive `TimeSpan` for retention. `Initialize()` creates the table when it is missing.
+`SqlSystemMetricsReporter` is the SQL Server implementation of [BlueprintSystemMetricsReporter](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintSystemMetricsReporter) in the `Blueprint.SystemMetricsReporter.Sql` namespace. Create the reporter with the unqualified name of a table in `dbo` and a positive `TimeSpan` for retention. `Initialize()` creates the table when it is missing.
 
 ## Connection and permissions
 
-When a [SqlDatabase](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase) is active, the reporter uses its connection settings at initialization. To use the reporter independently, provide `ConnectionString` in the object initializer. Specify the SQL Server and an existing database in that connection string. Initialization needs permission to create the table when it is missing. Writing needs `INSERT` on the table and reading needs `SELECT`. Deleting needs `DELETE` on the table and `SELECT` for the `SampledAtUtc` filter. [SQL Server DELETE permissions](https://learn.microsoft.com/en-us/sql/t-sql/statements/delete-transact-sql#permissions)
+When a [SqlDatabase](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) is active, the reporter uses its connection settings at initialization. To use the reporter independently, provide `ConnectionString` in the object initializer. Specify the SQL Server and an existing database in that connection string. Initialization needs permission to create the table when it is missing. Writing needs `INSERT` on the table and reading needs `SELECT`. Deleting needs `DELETE` on the table and `SELECT` for the `SampledAtUtc` filter. [SQL Server DELETE permissions](https://learn.microsoft.com/en-us/sql/t-sql/statements/delete-transact-sql#permissions)
 
 ## Use the reporter
 
@@ -19,7 +19,7 @@ using (SqlSystemMetricsReporter reporter = new SqlSystemMetricsReporter("SystemM
 }
 ```
 
-The example assumes an active `SqlDatabase`. Call `WriteReport()` on your application's schedule. Use the [shared API](https://github.com/SourceRabbit/Blueprint/wiki/SystemMetricsReporter/BlueprintSystemMetricsReporter#methods) to read samples, list machine names, or delete expired reports.
+The example assumes an active `SqlDatabase`. Call `WriteReport()` on your application's schedule. Use the [shared API](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintSystemMetricsReporter#methods) to read samples, list machine names, or delete expired reports.
 
 ## SQL Server table
 

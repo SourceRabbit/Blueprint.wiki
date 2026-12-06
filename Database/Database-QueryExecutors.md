@@ -84,8 +84,8 @@ A mixed graph can combine current SQL values with an older RAM snapshot. For exa
 
 Inside a Blueprint transaction, roots and all AutoInclude levels read SQL through the database executor, including RAM entity classes. This preserves the transaction's isolation and visibility of its uncommitted writes. Writes always go to SQL, and subsequent cache reads synchronize committed state after invalidation.
 
-Cache synchronization and query errors propagate. A failed refresh is not silently converted into a successful SQL result. SQL fallback is used for unsupported query shapes or when cache execution is unavailable, such as during a transaction. See [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching).
+Cache synchronization and query errors propagate. A failed refresh is not silently converted into a successful SQL result. SQL fallback is used for unsupported query shapes or when cache execution is unavailable, such as during a transaction. See [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching).
 
 ## Related topics
 
-[Entity classes](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching)
+[Entity classes](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching)

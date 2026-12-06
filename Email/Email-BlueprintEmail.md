@@ -1,6 +1,6 @@
 # BlueprintEmail
 
-`BlueprintEmail` holds the sender address, recipients, subject, body, and attachments of one outgoing message. Pass it to a `BlueprintEmailSender` to send it. Application methods can accept the abstract sender as a parameter, as in the examples below. To create a sender for an SMTP server, see [SMTPEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email/Email-SMTPEmailSender).
+`BlueprintEmail` holds the sender address, recipients, subject, body, and attachments of one outgoing message. Pass it to a `BlueprintEmailSender` to send it. Application methods can accept the abstract sender as a parameter, as in the examples below. To create a sender for an SMTP server, see [SMTPEmailSender](https://github.com/SourceRabbit/Blueprint/wiki/Email-SMTPEmailSender).
 
 ## Send a plain-text message
 

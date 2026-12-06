@@ -4,4 +4,4 @@ Use `PreparedTrigger_MaintainParentMinimum<TSource, TParent>` on a dated child e
 
 The rule uses three SQL triggers named by appending `_Insert`, `_Update`, and `_Delete` to the supplied name. When a row moves, both parents are recalculated. Null values are ignored and the stored minimum becomes null when the window contains no non-null values. Use `days: 30, includeToday: false` to count the dates from 29 days ago through yesterday. The first installation recalculates existing parents. The passage of time alone does not run this trigger.
 
-[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#declare-a-trigger)
+[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers#declare-a-trigger)

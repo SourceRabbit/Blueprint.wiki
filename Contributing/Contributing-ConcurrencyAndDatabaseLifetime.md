@@ -14,4 +14,4 @@ If another field can change while other threads access it, choose synchronizatio
 
 `volatile` does not make compound operations atomic, protect the referenced object's mutable state, or prevent disposal after a reference is read. Retain the locks and lifetime checks required by shared contexts, transactions, caches, and disposal. Fields whose accesses are already consistently protected by a lock do not need `volatile` solely because multiple threads use them.
 
-[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing)
+[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing)

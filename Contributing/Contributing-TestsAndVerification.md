@@ -6,4 +6,4 @@ Test consumer behavior through public APIs. Do not expose implementation details
 
 Run checks appropriate to the change. For documentation examples, verify that the code compiles and that relative links work. Update the relevant manual page when consumer behavior changes.
 
-[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing)
+[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing)

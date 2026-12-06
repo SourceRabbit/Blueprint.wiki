@@ -40,26 +40,26 @@ A removed column can still affect writes: an old required column without a usabl
 
 Schema changes are protected by a SQL transaction and an application lock, with table locking where needed. If synchronization fails, schema changes in that transaction are rolled back. Blueprint retains the previous active model and removes all new registrations from the failed batch.
 
-RAM-cache prerequisites include database-level Change Tracking and snapshot-isolation settings. These can be enabled before the schema transaction and remain enabled if a later step fails. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#sql-server-requirements).
+RAM-cache prerequisites include database-level Change Tracking and snapshot-isolation settings. These can be enabled before the schema transaction and remain enabled if a later step fails. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#sql-server-requirements).
 
 Registration requires appropriate SQL permissions, including creation or alteration of objects when needed. It can fail for incompatible existing data, duplicate values in a proposed unique index, invalid relationships, or unsupported type changes. Resolve the reported model or data problem before retrying.
 
 ## Prepared triggers
 
-Return prepared triggers from each entity's `getDatabaseTriggers()` method. Registration synchronizes tables, columns and relationships, then installs the declared triggers before loading the RAM cache. Each prepared rule installs in its own transaction. If a later rule fails, the previous active model stays available and any already committed schema and triggers can be reused on retry. See [Entity Triggers](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers).
+Return prepared triggers from each entity's `getDatabaseTriggers()` method. Registration synchronizes tables, columns and relationships, then installs the declared triggers before loading the RAM cache. Each prepared rule installs in its own transaction. If a later rule fails, the previous active model stays available and any already committed schema and triggers can be reused on retry. See [Entity Triggers](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers).
 
-A [prepared value-history trigger](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValueHistory) starts recording on the first change after installation and preserves existing history.
+A [prepared value-history trigger](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainValueHistory) starts recording on the first change after installation and preserves existing history.
 
 ## Maintained decimal values
 
 Declare a stored price with `[Precision(18, 2), DatabaseGenerated(DatabaseGeneratedOption.Computed)]` and a public abstract getter. Give a required generated column a database default for the initial insert. Return `PreparedTrigger_MaintainValue<TEntity>` from `getDatabaseTriggers()` and register the entities.
 
-The formula supports decimal literals, mapped decimal or nullable decimal properties on the entity or a direct reference, and addition, subtraction, multiplication and division. SQL Server propagates nulls and rounds the result to the scale of the destination column. Installation creates any missing row and reference triggers and fills existing values in the same transaction. See [Prepared value trigger](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValue) for a chained calculation.
+The formula supports decimal literals, mapped decimal or nullable decimal properties on the entity or a direct reference, and addition, subtraction, multiplication and division. SQL Server propagates nulls and rounds the result to the scale of the destination column. Installation creates any missing row and reference triggers and fills existing values in the same transaction. See [Prepared value trigger](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainValue) for a chained calculation.
 
 ## Generated IDs
 
-Every entity has one `long` ID regardless of its language. IDs use per-table SQL sequences. Do not assign IDs to new entities, depend on contiguous values, or treat ID order as transaction commit order. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#ids).
+Every entity has one `long` ID regardless of its language. IDs use per-table SQL sequences. Do not assign IDs to new entities, depend on contiguous values, or treat ID order as transaction commit order. See [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#ids).
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)

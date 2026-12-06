@@ -170,4 +170,4 @@ Inline comments should explain business rules, workarounds, edge cases, technica
 
 Use `== null` and `!= null` for simple null checks. Do not use `is null`, `is not null`, or `is { }` for these checks.
 
-[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing)
+[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing)

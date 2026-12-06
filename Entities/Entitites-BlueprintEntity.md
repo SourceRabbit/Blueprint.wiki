@@ -21,14 +21,14 @@
 | `ID` | `long` | The primary key, stored as `bigint` in SQL Server. A new entity starts with zero; insertion assigns the generated ID to the same instance. |
 | `CurrentLanguage` | `long` | The configured language ID used when reading or assigning multilingual properties. It is not stored as a database column. |
 
-New instances use the language whose configured prefix is empty. The default language is determined by that prefix, not by a particular ID. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities) for language configuration and translated properties.
+New instances use the language whose configured prefix is empty. The default language is determined by that prefix, not by a particular ID. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) for language configuration and translated properties.
 
 ## Choosing an entity base
 
 | Entity base | Read source outside transactions | When to choose it |
 | --- | --- | --- |
-| <a name="blueprintentitydb"></a>[BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityDB) | SQL Server | The application needs current database values or usually reads a small part of a large table. |
-| <a name="blueprintentityram"></a>[BlueprintEntityRAM](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM) | An in-memory snapshot for supported queries, SQL Server for the rest | The table is read frequently, all rows and translations fit in memory, and readers can tolerate the delay between cache refreshes. |
+| <a name="blueprintentitydb"></a>[BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntityDB) | SQL Server | The application needs current database values or usually reads a small part of a large table. |
+| <a name="blueprintentityram"></a>[BlueprintEntityRAM](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntityRAM) | An in-memory snapshot for supported queries, SQL Server for the rest | The table is read frequently, all rows and translations fit in memory, and readers can tolerate the delay between cache refreshes. |
 
 Both bases write to SQL Server. Inside a Blueprint transaction, all reads use SQL Server, including related entities loaded through `AutoInclude`.
 
@@ -63,13 +63,13 @@ Mapped properties normally have public getters and setters. An abstract scalar m
 
 Keep mapped accessors free of side effects: they are used during persistence, materialization, and cached reads or copies. Multilingual accessor implementations are replaced by generated translation routing; assign initial translations through the generated instance or from the constructor, rather than through a multilingual auto-property initializer.
 
-Class constructors run when generated instances are created, including during reads and cache copying. Keep constructors lightweight and free of external effects. The configured default language is set before the constructor runs, allowing a constructor to assign a virtual multilingual property. Implemented custom methods and computed `[NotMapped]` getters are supported; unimplemented abstract methods or events are rejected. See [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations).
+Class constructors run when generated instances are created, including during reads and cache copying. Keep constructors lightweight and free of external effects. The configured default language is set before the constructor runs, allowing a constructor to assign a virtual multilingual property. Implemented custom methods and computed `[NotMapped]` getters are supported; unimplemented abstract methods or events are rejected. See [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations).
 
 Entity class inheritance does not introduce SQL inheritance tables or discriminator columns. Each registered contract retains its own table, columns, sequence, and relationships.
 
 ## Register and create an instance
 
-Initialize the database as described in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase). Inside its lifetime, register the contract before using its Entity API. The following statements assume an active `database` and run where `CatalogItem` is in scope, with `Blueprint.Entities` imported:
+Initialize the database as described in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase). Inside its lifetime, register the contract before using its Entity API. The following statements assume an active `database` and run where `CatalogItem` is in scope, with `Blueprint.Entities` imported:
 
 ```csharp
 database.RegisterEntities(typeof(CatalogItem));
@@ -84,7 +84,7 @@ Registration synchronizes the entity's schema and prepares any configured cache.
 
 Calls such as `CatalogItem.Create()`, `CatalogItem.Where(...)`, and `CatalogItem.Insert(...)` are supplied by `BlueprintEntityQueries` through the `Blueprint.Entities` namespace. They use the active database and require the entity contract to be registered.
 
-Changing a loaded object's properties does not save it automatically. Use `Update(...)` or a transaction to persist changes. See [Queries and CRUD](#queries-and-crud) and [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) for reads and writes.
+Changing a loaded object's properties does not save it automatically. Use `Update(...)` or a transaction to persist changes. See [Queries and CRUD](#queries-and-crud) and [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) for reads and writes.
 
 ## JSON serialization
 
@@ -141,7 +141,7 @@ Console.WriteLine(greek.GetProperty("Description").GetRawText());
 | `null` | `"Over-ear headphones."` | `null` |
 | `""` | `"Over-ear headphones."` | `""` |
 
-The getter uses the English fallback for both values. Reading it leaves the stored Greek translation untouched, so `ToJson()` preserves the exact value supplied to `FromJson()`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#default-language-fallback).
+The getter uses the English fallback for both values. Reading it leaves the stored Greek translation untouched, so `ToJson()` preserves the exact value supplied to `FromJson()`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities#default-language-fallback).
 
 ## Method index
 
@@ -184,7 +184,7 @@ These methods execute the composed query through the entity's executor, subject 
 
 ### Create and write entities
 
-`Create` only creates an object. `Insert`, `Update`, and `Delete` execute writes in SQL for both DB and RAM entities; RAM entities retain their [cache synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#refresh-interval-and-consistency) behavior.
+`Create` only creates an object. `Insert`, `Update`, and `Delete` execute writes in SQL for both DB and RAM entities; RAM entities retain their [cache synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#refresh-interval-and-consistency) behavior.
 
 | Method | Available through | Purpose |
 | --- | --- | --- |
@@ -206,13 +206,13 @@ See also [language selection](#query-a-language), [transactions](#group-multiple
 
 ## Queries and CRUD
 
-Use the static Entity API on registered contracts for reads and writes. Import `Blueprint.Entities` and `System.Linq`; initialize the database and register the contracts as shown in the [complete checkout example](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#complete-example-in-main).
+Use the static Entity API on registered contracts for reads and writes. Import `Blueprint.Entities` and `System.Linq`; initialize the database and register the contracts as shown in the [complete checkout example](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#complete-example-in-main).
 
 The Entity API keeps the same signatures for reads and writes. The former `Collection<TEntity>` type and `database.Collection<TEntity>()` helpers have been removed. Use the Entity API for these operations, and import `Blueprint.Database.Queries` for `TextSearch` extensions.
 
-Examples use the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#define-a-contract). `productID` represents an existing product ID supplied by your application. Run each write example independently and use unique SKUs when inserting again.
+Examples use the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#define-a-contract). `productID` represents an existing product ID supplied by your application. Run each write example independently and use unique SKUs when inserting again.
 
-Both DB and RAM entity classes use this same LINQ syntax. Blueprint selects `QueryExecutor_Database` for `BlueprintEntityDB` and `QueryExecutor_RAM` for `BlueprintEntityRAM`. Every `AutoInclude` target selects its own executor independently of its parent, so results can contain both SQL and RAM entities. See [Query Executors](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-QueryExecutors) for a release-year/price example and mixed-source behavior.
+Both DB and RAM entity classes use this same LINQ syntax. Blueprint selects `QueryExecutor_Database` for `BlueprintEntityDB` and `QueryExecutor_RAM` for `BlueprintEntityRAM`. Every `AutoInclude` target selects its own executor independently of its parent, so results can contain both SQL and RAM entities. See [Query Executors](https://github.com/SourceRabbit/Blueprint/wiki/Database-QueryExecutors) for a release-year/price example and mixed-source behavior.
 
 ### Filter, order, and page
 
@@ -383,7 +383,7 @@ The case and accent columns below describe the SQL Server collations. RAM uses .
 - .NET linguistic comparisons and SQL Server collations are separate implementations and can differ, including the Greek `IgnoreNonSpace` case above. Unicode equivalences and sorting-version changes can also affect matching. This is a linguistic search API, not an ordinal identity comparison.
 - Explicit collation and arbitrary substring searches do not guarantee index seeks. This feature preserves the existing query routing and cache filtering before result copies; it does not introduce a full-text index.
 
-See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#queries-and-sql-fallback), [.NET CompareOptions](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.compareoptions), and [EF Core collations](https://learn.microsoft.com/en-us/ef/core/miscellaneous/collations-and-case-sensitivity).
+See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#queries-and-sql-fallback), [.NET CompareOptions](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.compareoptions), and [EF Core collations](https://learn.microsoft.com/en-us/ef/core/miscellaneous/collations-and-case-sensitivity).
 
 ### StartsWith with case and accent options
 
@@ -541,13 +541,13 @@ Delete uses the supplied predicate and can affect multiple rows. The static meth
 
 ### Group multiple writes
 
-Separate direct CRUD calls are not one shared atomic transaction. Use [TransactionFactory](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) when inserts, updates, deletes, and business checks must all succeed together. There is no public consumer `SaveChanges()` step: direct CRUD saves explicitly, and `ExecuteTransactionAsync` handles transaction commit or rollback.
+Separate direct CRUD calls are not one shared atomic transaction. Use [TransactionFactory](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) when inserts, updates, deletes, and business checks must all succeed together. There is no public consumer `SaveChanges()` step: direct CRUD saves explicitly, and `ExecuteTransactionAsync` handles transaction commit or rollback.
 
 ### Query limits and cached entities
 
 SQL queries must be translatable by the provider. Arbitrary C# methods and `NotMapped` getters do not automatically become SQL. Materialize a suitably filtered set before applying application-only logic.
 
-For `BlueprintEntityRAM` contracts, eligible queries execute against in-memory snapshots; others use SQL. In-memory string comparisons can differ from the database collation. Returned entities remain independent objects. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching) for query routing and paging behavior.
+For `BlueprintEntityRAM` contracts, eligible queries execute against in-memory snapshots; others use SQL. In-memory string comparisons can differ from the database collation. Returned entities remain independent objects. See [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) for query routing and paging behavior.
 
 ## Migrating existing entities
 
@@ -573,4 +573,4 @@ The Entity API calls stay the same. With unchanged names and mappings, this migr
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities) · [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) · [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching)

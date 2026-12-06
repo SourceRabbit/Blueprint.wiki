@@ -45,4 +45,4 @@ By default, the trigger counts every assigned product. The optional `include` pr
 
 Bulk writes must fire triggers to update the count.
 
-[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#declare-a-trigger)
+[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers#declare-a-trigger)

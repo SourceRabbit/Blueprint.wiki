@@ -4,7 +4,7 @@ Blueprint can run named background tasks on interval or daily schedules. `Bluepr
 
 ## Define a task
 
-Create a subclass of `BlueprintBackgroundTask` and implement the synchronous `Run()` method. This example uses the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#define-a-contract) from the EShop checkout tutorial:
+Create a subclass of `BlueprintBackgroundTask` and implement the synchronous `Run()` method. This example uses the [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#define-a-contract) from the EShop checkout tutorial:
 
 ```csharp
 using Blueprint.BackgroundTasks;
@@ -54,7 +54,7 @@ using (BlueprintDatabase database = new SqlDatabase("MyEshopDatabase", sqlServer
 }
 ```
 
-Import `Blueprint.Database` and `Blueprint.Database.Sql` for this lifetime example, and supply the connection settings and languages as shown in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase). The control examples below run inside the manager's using block. A manager whose tasks do not access entities needs no database.
+Import `Blueprint.Database` and `Blueprint.Database.Sql` for this lifetime example, and supply the connection settings and languages as shown in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase). The control examples below run inside the manager's using block. A manager whose tasks do not access entities needs no database.
 
 Names must be nonempty and unique within the manager; comparison is case-sensitive. A task instance cannot be registered twice in that manager. Supply a non-null description and schedule.
 
@@ -128,4 +128,4 @@ Keep work inside the synchronous `Run()` call. Do not implement `async void Run(
 
 ## Related topics
 
-[Database lifetime](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase#application-lifetime) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)
+[Database lifetime](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase#application-lifetime) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting)

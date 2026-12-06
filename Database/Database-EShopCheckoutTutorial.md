@@ -4,7 +4,7 @@ An entity is a public, non-sealed class that derives from `BlueprintEntityDB` or
 
 This guide follows [EntitiesTutorial](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint.Tests/Tutorial1/EntitiesTutorial.cs): create a website user, add one iPhone to the user's basket, and complete checkout. Checkout saves an order and its items, reduces product stock, and clears the purchased basket in one database transaction.
 
-Before writing code, read [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing). Use [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) to reference Blueprint from a .NET 10 application using C# 14. Database setup and connection settings are explained in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase).
+Before writing code, read [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing). Use [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) to reference Blueprint from a .NET 10 application using C# 14. Database setup and connection settings are explained in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase).
 
 ## Define a contract
 
@@ -71,7 +71,7 @@ The unique index on `BasketItem` allows only one row per `WebsiteUserID` and `Pr
 
 The following standalone `Program.cs` contains all five contracts and all helper methods. It adapts the test's `RunTest()` to `public static void Main()`, removes the `BlueprintTest` inheritance, and makes the shared fields and helpers static. Use this complete file once; the snippets in the walkthrough below explain excerpts from it.
 
-The example connects to the default local SQL Server instance and uses `MyEshopDatabase`, English, and Greek. Configure the connection for your environment using the [SQL Server guide](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase). Product's `BlueprintEntityRAM` base class also requires the [SQL Server caching setup](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching#sql-server-requirements).
+The example connects to the default local SQL Server instance and uses `MyEshopDatabase`, English, and Greek. Configure the connection for your environment using the [SQL Server guide](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase). Product's `BlueprintEntityRAM` base class also requires the [SQL Server caching setup](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching#sql-server-requirements).
 
 Each execution inserts three new sample products and a new user, then purchases the iPhone 15 inserted by that execution. The tutorial does not reuse an existing customer or deduplicate SKUs. Prices and quantities are demonstration values.
 
@@ -624,7 +624,7 @@ For example, if removing the basket entry fails after the stock update, a succes
 
 The three sample products, the user, and the original basket entry were inserted before checkout. They are outside its transaction and are not deleted when checkout fails.
 
-Rollback snapshots are captured after preparation. They do not undo every earlier in-memory assignment such as the stock subtraction made during preparation. Reload entities before continuing after a failure. A lost connection during commit can also leave the outcome uncertain; see [transaction rollback and reuse](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions#commit-rollback-and-reuse).
+Rollback snapshots are captured after preparation. They do not undo every earlier in-memory assignment such as the stock subtraction made during preparation. Reload entities before continuing after a failure. A lost connection during commit can also leave the outcome uncertain; see [transaction rollback and reuse](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions#commit-rollback-and-reuse).
 
 The example propagates checkout errors. Calling checkout again after a confirmed rollback creates a new transaction and rereads the basket and products; transaction objects cannot be submitted twice.
 
@@ -632,7 +632,7 @@ The example propagates checkout errors. Calling checkout again after a confirmed
 
 Relationships are not saved as an implicit graph. Each order, order item, product update, and basket deletion is explicitly queued. New parents must be inserted before dependent rows that reference them.
 
-Direct Entity API calls, such as the initial `WebsiteUser.Insert(user)`, save explicitly. Use the transaction factory when several changes must succeed or fail together. There is no separate consumer `SaveChanges()` step. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) and [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions).
+Direct Entity API calls, such as the initial `WebsiteUser.Insert(user)`, save explicitly. Use the transaction factory when several changes must succeed or fail together. There is no separate consumer `SaveChanges()` step. See [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) and [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions).
 
 ## IDs
 
@@ -693,7 +693,7 @@ V1 and V2 are illustrative labels; the actual tokens are `byte[]` values. The to
 
 The token does not keep the row locked while a consumer edits an object, and Blueprint does not automatically merge conflicting edits. The consumer must handle the exception by reloading current data and deciding whether to merge changes, retry the operation, or inform the user.
 
-In checkout, the queued product update checks `Product.Version`, and the queued basket deletion checks `BasketItem.Version`. Let a failed transaction roll back; after a confirmed rollback, a new `CheckoutAsync()` call creates a new transaction and reevaluates the current basket, prices, and stock. This tutorial propagates the exception and does not retry automatically. See [Data Annotations: Concurrency](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#concurrency).
+In checkout, the queued product update checks `Product.Version`, and the queued basket deletion checks `BasketItem.Version`. Let a failed transaction roll back; after a confirmed rollback, a new `CheckoutAsync()` call creates a new transaction and reevaluates the current basket, prices, and stock. This tutorial propagates the exception and does not retry automatically. See [Data Annotations: Concurrency](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations#concurrency).
 
 ### Why Product needs Version: an administrator and an order
 
@@ -715,10 +715,10 @@ A database transaction alone does not make a stock decision based on an earlier 
 
 The rowversion checks complement this isolation level. They detect stale individual entities; `Serializable` also protects the set of basket rows used for the checkout decision. Keep this isolation level even with `Version` present.
 
-Blueprint's shared lock coordinates operations on one database instance. SQL isolation governs competing connections and processes. `Serializable` can block competing operations; concurrent read-then-update transactions can also encounter a deadlock. This example does not implement automatic retries. See [SQL Server locking and deadlocks](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide?view=sql-server-ver17) and [transaction thread safety and isolation](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions#thread-safety-and-isolation).
+Blueprint's shared lock coordinates operations on one database instance. SQL isolation governs competing connections and processes. `Serializable` can block competing operations; concurrent read-then-update transactions can also encounter a deadlock. This example does not implement automatic retries. See [SQL Server locking and deadlocks](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide?view=sql-server-ver17) and [transaction thread safety and isolation](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions#thread-safety-and-isolation).
 
 Keep transaction callbacks synchronous and use the queued operations. Do not start asynchronous work or perform direct CRUD inside preparation. Do not share the mutable entity objects with concurrent writers while a transaction is executing.
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-Relationships) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-DataAnnotations) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching)

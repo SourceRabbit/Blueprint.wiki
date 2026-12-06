@@ -5,4 +5,4 @@
 - Write the user manual and its examples in English.
 - Preserve existing application text, stored data, translation examples, and external identifiers unless a change is explicitly requested. The comment-language rule does not require translating string literals.
 
-[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing)
+[Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing)

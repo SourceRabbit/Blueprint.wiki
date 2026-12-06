@@ -8,16 +8,16 @@ It cannot be instantiated directly. Create a concrete provider, such as `SqlData
 
 | Provider | Status | Documentation |
 | --- | --- | --- |
-| SQL Server (`SqlDatabase`) | Available. | [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase): connection settings, initialization, examples, and permissions. |
-| MySQL | Coming Soon; not implemented yet. | [MySQL (Coming Soon)](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-MySqlServer): reserved for MySQL configuration and usage. |
+| SQL Server (`SqlDatabase`) | Available. | [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase): connection settings, initialization, examples, and permissions. |
+| MySQL | Coming Soon; not implemented yet. | [MySQL (Coming Soon)](https://github.com/SourceRabbit/Blueprint/wiki/Database-MySqlServer): reserved for MySQL configuration and usage. |
 
-For a complete initialization example, see [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase#complete-example-from-entitiestutorial). MySQL support is planned; SQL Server configuration and caching requirements should not be treated as instructions for a future MySQL provider.
+For a complete initialization example, see [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase#complete-example-from-entitiestutorial). MySQL support is planned; SQL Server configuration and caching requirements should not be treated as instructions for a future MySQL provider.
 
 ## Configuration
 
 The protected base constructor receives a database name, a connection string, a `List<BlueprintLanguage>`, and an optional `int poolSize = 10`. The pool size sets the number of EF Core contexts for this instance. Values below 1 throw `ArgumentOutOfRangeException`. The base constructor validates and stores the settings, captures an independent language configuration, and creates the instance's transaction factory. The base constructor does not open a database connection. The concrete provider initializes and activates the database before applications use the Entity API.
 
-The language list must be nonempty, with unique IDs and case-insensitively unique prefixes. Exactly one language must have an empty prefix; that language is the default. Changing the original list after construction does not reconfigure the database. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities) for the full language rules and translation behavior.
+The language list must be nonempty, with unique IDs and case-insensitively unique prefixes. Exactly one language must have an empty prefix; that language is the default. Changing the original list after construction does not reconfigure the database. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities) for the full language rules and translation behavior.
 
 The database name, connection settings, languages, and pool size are fixed at construction. To change them, finish existing work, dispose the database, and initialize a new instance with the required configuration.
 
@@ -64,7 +64,7 @@ Read it through `database.Name`. To use another database name, dispose the curre
 
 The connection settings stored by the provider. `SqlDatabase` normalizes these settings to include the database selected by `Name`, so the returned string may differ from the original constructor argument.
 
-Reading `database.ConnectionString` does not open a connection. The property has no setter; changing server, authentication, or other connection settings requires a new database instance. See [SQL Server connection settings](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase#database-name-and-constructor-behavior).
+Reading `database.ConnectionString` does not open a connection. The property has no setter; changing server, authentication, or other connection settings requires a new database instance. See [SQL Server connection settings](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase#database-name-and-constructor-behavior).
 
 ### Languages
 
@@ -72,7 +72,7 @@ Reading `database.ConnectionString` does not open a connection. The property has
 
 The independent language configuration captured during construction. Each `BlueprintLanguage` exposes a read-only `ID` and `Prefix`. The language with an empty prefix is the default, regardless of its ID or position in the list.
 
-Use `database.Languages` to inspect the configured languages. Changing the list originally passed to the constructor does not change this snapshot or rebuild the model. A new language configuration requires a new database instance. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities).
+Use `database.Languages` to inspect the configured languages. Changing the list originally passed to the constructor does not change this snapshot or rebuild the model. A new language configuration requires a new database instance. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-MultilingualEntities).
 
 ### TransactionFactory
 
@@ -80,7 +80,7 @@ Use `database.Languages` to inspect the configured languages. Changing the list 
 
 The factory owned by this database instance for creating and executing `DatabaseTransaction` objects. Repeated reads of `database.TransactionFactory` return the same factory. Transactions created by it belong to this database instance.
 
-Use `CreateNewTransaction()` to prepare queued writes and `ExecuteTransactionAsync(...)` to execute them with commit or rollback. Reading this property alone does not start a transaction. See [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) for supported operations, preparation callbacks, validation, and examples.
+Use `CreateNewTransaction()` to prepare queued writes and `ExecuteTransactionAsync(...)` to execute them with commit or rollback. Reading this property alone does not start a transaction. See [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) for supported operations, preparation callbacks, validation, and examples.
 
 ### LockFactory
 
@@ -92,7 +92,7 @@ Blueprint renews the lease automatically while the lock is held. Each successful
 
 Use `lease.Protect(transaction)` to verify ownership in the same SQL transaction as the writes. If ownership has been lost, the transaction rolls back. Keep the lock held until `ExecuteTransactionAsync` completes.
 
-For example, with an initialized `SqlDatabase` referenced by `database` and a registered `Product` instance ready to save in `product`, use a shared key and a 30-second lease. [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#define-a-contract)
+For example, with an initialized `SqlDatabase` referenced by `database` and a registered `Product` instance ready to save in `product`, use a shared key and a 30-second lease. [Product contract](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#define-a-contract)
 
 ```csharp
 using Blueprint.Database.LockFactory;
@@ -113,7 +113,7 @@ using (DatabaseLock lease = database.LockFactory.Acquire("ProductPrice.Update", 
 
 The polling interval for detecting external changes to RAM-cached data. It can be changed before or after entity registration; assigning a new value updates an existing cache timer. Values must be at least one millisecond and no greater than `4,294,967,294` milliseconds. An invalid value throws `ArgumentOutOfRangeException`; setting a valid value after disposal throws `ObjectDisposedException`.
 
-For example, `database.RAMCacheRefreshInterval = TimeSpan.FromSeconds(20)` requests polling every twenty seconds. This does not delay the initial cache load or guarantee a maximum synchronization delay. It configures the optional cache rather than selecting which entities are cached. For the current SQL Server implementation, see [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching).
+For example, `database.RAMCacheRefreshInterval = TimeSpan.FromSeconds(20)` requests polling every twenty seconds. This does not delay the initial cache load or guarantee a maximum synchronization delay. It configures the optional cache rather than selecting which entities are cached. For the current SQL Server implementation, see [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching).
 
 ## Methods
 
@@ -124,7 +124,7 @@ For example, `database.RAMCacheRefreshInterval = TimeSpan.FromSeconds(20)` reque
 | [Create&lt;TEntity&gt;()](#create) | Creates an unsaved entity; application code normally uses the entity's `Create()` method. |
 | [Dispose()](#dispose) | Releases resources, clears this instance's active registration, and prevents new data operations. |
 
-The examples below use the [Product contract from the checkout tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial#define-a-contract). Except for the `Dispose` example, they assume an initialized database referenced by `database`. Register Product before creating or querying it. Examples are independent and use these imports as needed:
+The examples below use the [Product contract from the checkout tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial#define-a-contract). Except for the `Dispose` example, they assume an initialized database referenced by `database`. Register Product before creating or querying it. Examples are independent and use these imports as needed:
 
 ```csharp
 using Blueprint.Database;
@@ -164,11 +164,11 @@ int affectedRows = database.ExecuteNonQuery("UPDATE dbo.Products SET Price = @pr
 Console.WriteLine($"Affected rows: {affectedRows}");
 ```
 
-Replace `123` with the intended existing product ID; an unmatched ID affects zero rows. Direct SQL does not add the entity's concurrency check or multilingual mapping. See [SQL Server: Execute SQL commands](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase#execute-sql-commands) for parameter ownership, cache synchronization, and lifetime behavior.
+Replace `123` with the intended existing product ID; an unmatched ID affects zero rows. Direct SQL does not add the entity's concurrency check or multilingual mapping. See [SQL Server: Execute SQL commands](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase#execute-sql-commands) for parameter ownership, cache synchronization, and lifetime behavior.
 
 ### RegisterEntities
 
-`void RegisterEntities(params IEnumerable<Type> entityTypes)` accepts individual types or a collection. Pass all startup contracts in one call so the provider synchronizes the schema once and loads each discovered RAM table once. Each contract must be a public, non-sealed class derived from `BlueprintEntityDB` or `BlueprintEntityRAM` and marked with `[Entity]`. See [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity).
+`void RegisterEntities(params IEnumerable<Type> entityTypes)` accepts individual types or a collection. Pass all startup contracts in one call so the provider synchronizes the schema once and loads each discovered RAM table once. Each contract must be a public, non-sealed class derived from `BlueprintEntityDB` or `BlueprintEntityRAM` and marked with `[Entity]`. See [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity).
 
 ```csharp
 database.RegisterEntities(typeof(Product), typeof(WebsiteUser));
@@ -185,7 +185,7 @@ database.RegisterEntities(entityTypes);
 
 Duplicate types within a batch are registered once. An empty batch skips synchronization. A later nonempty call synchronizes the accumulated model again, even if every type was already registered.
 
-A null collection, a null element, or an invalid contract rejects the entire batch. Registration on a disposed database throws `ObjectDisposedException`. If provider synchronization fails, Blueprint removes all new registrations from that batch and retains the previous active model and cache. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SchemaSynchronization) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-RAMCaching) for SQL-side effects.
+A null collection, a null element, or an invalid contract rejects the entire batch. Registration on a disposed database throws `ObjectDisposedException`. If provider synchronization fails, Blueprint removes all new registrations from that batch and retains the previous active model and cache. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Database-SchemaSynchronization) and [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/Database-RAMCaching) for SQL-side effects.
 
 ### Create
 
@@ -210,7 +210,7 @@ product.SKU = "CAMERA-NEW-001";
 product.Price = 120m;
 ```
 
-Both examples leave the product unsaved. Persist a fully populated entity explicitly through the Entity API or a queued transaction operation. See [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud).
+Both examples leave the product unsaved. Persist a fully populated entity explicitly through the Entity API or a queued transaction operation. See [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud).
 
 ### Dispose
 
@@ -236,7 +236,7 @@ Stop background managers that use the database before disposal. For `SqlDatabase
 
 Use `BlueprintDatabase` for configuration, registration, transactions, and lifetime management. Applications create and access data through entity methods such as `Product.Create()`, `Product.Where(...)`, `Product.Insert(...)`, and `Product.Update(...)`. Import `Blueprint.Entities` to use these static extensions.
 
-The public `Create<TEntity>()` helper supports Blueprint's implementation; application code uses the entity's `Create()` method. Query and command helpers are internal, and the former `Collection<TEntity>()` API has been removed. See [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud).
+The public `Create<TEntity>()` helper supports Blueprint's implementation; application code uses the entity's `Create()` method. Query and command helpers are internal, and the former `Collection<TEntity>()` API has been removed. See [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-BlueprintEntity#queries-and-crud).
 
 Editing an entity changes that object only. Persist changes explicitly through the Entity API or queue them in a transaction. There is no separate consumer `SaveChanges()` step.
 
@@ -254,4 +254,4 @@ The base class reserves a separate pooled context for each concurrent operation.
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase) · [MySQL (Coming Soon)](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-MySqlServer) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database-SqlDatabase) · [MySQL (Coming Soon)](https://github.com/SourceRabbit/Blueprint/wiki/Database-MySqlServer) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database-Transactions) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home)

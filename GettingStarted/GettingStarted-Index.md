@@ -1,6 +1,6 @@
 # Getting Started
 
-Install Blueprint in a .NET 10 project, then follow the [checkout tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-EShopCheckoutTutorial) for a complete application example.
+Install Blueprint in a .NET 10 project, then follow the [checkout tutorial](https://github.com/SourceRabbit/Blueprint/wiki/Database-EShopCheckoutTutorial) for a complete application example.
 
 - [Install Blueprint](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) from NuGet or use the DLL and PDB from a GitHub release.
   - [Requirements](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted#requirements)
