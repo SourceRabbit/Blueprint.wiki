@@ -1,4 +1,4 @@
-# PreparedTrigger_MaintainHierarchyLevel
+<a name="preparedtrigger_maintainhierarchylevel"></a>
 
 Use `PreparedTrigger_MaintainHierarchyLevel<TEntity>` for a tree with a nullable `long` foreign key to the same entity and a stored `int` level. Expose the level as a getter with `[DefaultValue(0), DatabaseGenerated(DatabaseGeneratedOption.Computed)]`. Import `Blueprint.Entities.Triggers.PreparedTriggers` and place this method inside `Category`.
 
@@ -15,4 +15,4 @@ Register `Category` to install its trigger. The first installation calculates le
 
 A root has level zero. Inserting a node or changing its parent updates the depth of the affected subtree in the same transaction. Multi-row operations use the final parent relationships, including moves that affect overlapping subtrees. A cyclic change fails and rolls back. Ordinary edits to unrelated columns leave the levels in place.
 
-[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers#declare-a-trigger)
+[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entity-Triggers#declare-a-trigger)

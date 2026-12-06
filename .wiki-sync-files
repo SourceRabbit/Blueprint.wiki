@@ -1,58 +1,58 @@
 Assets/EntitiesTutorial-Products.png
-BackgroundTasks.md
-BackgroundTasks/BackgroundTasks-Index.md
-Contributing/Contributing-BlueprintAPIAndCompatibility.md
-Contributing/Contributing-ConcurrencyAndDatabaseLifetime.md
-Contributing/Contributing-CSharpCodingStandards.md
-Contributing/Contributing-Language.md
-Contributing/Contributing-PublishingTheGitHubWiki.md
-Contributing/Contributing-RelatedTopics.md
-Contributing/Contributing-ScopeOfChanges.md
-Contributing/Contributing-TestsAndVerification.md
+Background Tasks.md
+BackgroundTasks/Blueprint Background Tasks.md
+Contributing/Blueprint API and Compatibility.md
+Contributing/C# Coding Standards.md
+Contributing/Concurrency and Database Lifetime.md
 Contributing/Contributing.md
-Database/Database-BlueprintDatabase.md
-Database/Database-EShopCheckoutTutorial.md
-Database/Database-MySqlServer.md
-Database/Database-QueryExecutors.md
-Database/Database-RAMCaching.md
-Database/Database-SchemaSynchronization.md
-Database/Database-SqlDatabase.md
-Database/Database-Transactions.md
-Database/Database.md
-Email/Email-BlueprintEmail.md
-Email/Email-BlueprintEmailSender.md
-Email/Email-SMTPEmailSender.md
-Email/Email.md
-Entities/Entities.md
-Entities/Entitites-BlueprintEntity.md
-Entities/Entitites-BlueprintEntityDB.md
-Entities/Entitites-BlueprintEntityRAM.md
-Entities/Entitites-DataAnnotations.md
-Entities/Entitites-MultilingualEntities.md
-Entities/Entitites-Relationships.md
-Entities/EntityTriggers/Entitites-EntityTriggers.md
+Contributing/Language.md
+Contributing/Publishing the GitHub Wiki.md
+Contributing/Related topics.md
+Contributing/Scope of Changes.md
+Contributing/Tests and verification.md
+Database/Blueprint Database.md
+Database/BlueprintDatabase.md
+Database/EShop - Checkout Tutorial.md
+Database/MySQLDatabase (MySQL Server).md
+Database/Query Executors.md
+Database/RAM Caching.md
+Database/Schema Synchronization.md
+Database/SqlDatabase (Microsoft SQL Server).md
+Database/Transactions.md
+Email/Blueprint Email.md
+Email/BlueprintEmail.md
+Email/BlueprintEmailSender.md
+Email/SMTPEmailSender.md
+Entities/Blueprint Entities.md
+Entities/BlueprintEntity.md
+Entities/BlueprintEntityDB.md
+Entities/BlueprintEntityRAM.md
+Entities/Data Annotations.md
+Entities/EntityTriggers/Entity Triggers.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainCount.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainFirstValue.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainHierarchyLevel.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainParentMinimum.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValue.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValueHistory.md
-FileSystem/FileSystem-BlueprintFileSystem.md
-FileSystem/FileSystem-FtpFileSystem.md
-FileSystem/FileSystem-LocalFileSystem.md
-FileSystem/FileSystem.md
-GettingStarted.md
-GettingStarted/GettingStarted-Index.md
+Entities/Multilingual Entities.md
+Entities/Relationships.md
+FileSystem/Blueprint File System.md
+FileSystem/BlueprintFileSystem.md
+FileSystem/FtpFileSystem.md
+FileSystem/LocalFileSystem.md
+Getting Started.md
+GettingStarted/Getting Started Index.md
 Help/Help.md
 Home.md
-Log/Log-BlueprintLog.md
-Log/Log-MySqlLog.md
-Log/Log-SqlLog.md
-Log/Log.md
-Storage/Storage-FileStorage.md
-Storage/Storage-LocalFileStorage.md
-Storage/Storage.md
+Log/Blueprint Log.md
+Log/BlueprintLog.md
+Log/MySqlLog (Coming Soon).md
+Log/SqlLog.md
+Storage/Blueprint File Storage.md
+Storage/FileStorage.md
+Storage/LocalFileStorage.md
+SystemMetricsReporter/Blueprint System Metrics.md
 SystemMetricsReporter/BlueprintSystemMetricsReporter.md
 SystemMetricsReporter/SqlSystemMetricsReporter.md
-SystemMetricsReporter/SystemMetricsReporter.md
 Troubleshooting.md

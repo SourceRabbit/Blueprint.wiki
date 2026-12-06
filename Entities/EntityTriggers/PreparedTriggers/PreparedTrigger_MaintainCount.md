@@ -1,4 +1,4 @@
-# PreparedTrigger_MaintainCount
+<a name="preparedtrigger_maintaincount"></a>
 
 Use `PreparedTrigger_MaintainCount<TSource, TTarget>` on the entity whose rows you want to count. Here each product with a `BrandID` contributes one to that brand’s `ProductsCount`. A product with a null `BrandID` contributes zero. Moving a product to another brand decrements the old brand and increments the new one. Deleting the product removes its contribution.
 
@@ -45,4 +45,4 @@ By default, the trigger counts every assigned product. The optional `include` pr
 
 Bulk writes must fire triggers to update the count.
 
-[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers#declare-a-trigger)
+[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entity-Triggers#declare-a-trigger)

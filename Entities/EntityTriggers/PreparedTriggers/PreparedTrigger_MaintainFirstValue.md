@@ -1,4 +1,4 @@
-# PreparedTrigger_MaintainFirstValue
+<a name="preparedtrigger_maintainfirstvalue"></a>
 
 Use `PreparedTrigger_MaintainFirstValue<TSource, TTarget>` on a child entity to store a value from its first row on the parent. The following method belongs inside `ProductPhoto` and copies the first photo's URL into `Product.PrimaryImageURL`. Import `Blueprint.Entities.Triggers.PreparedTriggers`.
 
@@ -16,4 +16,4 @@ Use a foreign key to the parent ID, a mapped integer sort column, and compatible
 
 Register `ProductPhoto` to install its trigger. The first installation populates existing products in the same transaction that creates the trigger. Subsequent inserts, updates, and deletes recalculate the affected parents. Moving a row refreshes both parents.
 
-[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entitites-EntityTriggers#declare-a-trigger)
+[Entity triggers and common imports](https://github.com/SourceRabbit/Blueprint/wiki/Entity-Triggers#declare-a-trigger)

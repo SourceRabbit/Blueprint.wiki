@@ -1,4 +1,4 @@
-# BlueprintSystemMetricsReporter
+<a name="blueprintsystemmetricsreporter"></a>
 
 `BlueprintSystemMetricsReporter` is the abstract base class for system metrics reporting in the `Blueprint.SystemMetricsReporter` namespace. It defines the API for writing, reading, and deleting reports. The SQL Server implementation is [SqlSystemMetricsReporter](https://github.com/SourceRabbit/Blueprint/wiki/SqlSystemMetricsReporter).
 

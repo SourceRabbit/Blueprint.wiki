@@ -1,4 +1,4 @@
-# Help
+<a name="help"></a>
 
 - [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting) covers common configuration, mapping, query, and transaction problems.
   - [Setup and model](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting#setup-and-model)
