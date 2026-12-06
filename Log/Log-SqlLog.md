@@ -235,4 +235,4 @@ There is no automatic retention policy. Call `DeleteFromLog` explicitly when cle
 
 ## Related topics
 
-[BlueprintLog](https://github.com/SourceRabbit/Blueprint/wiki/Log/Log-BlueprintLog) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) · [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing)
+[BlueprintLog](https://github.com/SourceRabbit/Blueprint/wiki/Log/Log-BlueprintLog) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-Transactions) · [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing)

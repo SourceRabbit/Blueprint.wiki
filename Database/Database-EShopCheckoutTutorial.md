@@ -4,7 +4,7 @@ An entity is a public, non-sealed class that derives from `BlueprintEntityDB` or
 
 This guide follows [EntitiesTutorial](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint.Tests/Tutorial1/EntitiesTutorial.cs): create a website user, add one iPhone to the user's basket, and complete checkout. Checkout saves an order and its items, reduces product stock, and clears the purchased basket in one database transaction.
 
-Before writing code, read [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing). Use [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) to reference Blueprint from a .NET 10 application using C# 14. Database setup and connection settings are explained in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase).
+Before writing code, read [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing). Use [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) to reference Blueprint from a .NET 10 application using C# 14. Database setup and connection settings are explained in [SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/Database/Database-SqlDatabase).
 
 ## Define a contract
 

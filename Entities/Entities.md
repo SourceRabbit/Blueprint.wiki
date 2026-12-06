@@ -1,0 +1,126 @@
+# Blueprint Entities
+
+## Entity API
+
+- [BlueprintEntity](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity) describes the entity contract, inherited properties, and shared Entity API.
+  - [Contents](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#contents)
+  - [Inherited properties](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#inherited-properties)
+  - [Choosing an entity base](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#choosing-an-entity-base)
+  - [Define an entity](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#define-an-entity)
+  - [Register and create an instance](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#register-and-create-an-instance)
+  - [JSON serialization](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#json-serialization)
+    - [Serialize an entity to JSON](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#serialize-an-entity-to-json)
+    - [Create an entity from JSON](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#create-an-entity-from-json)
+      - [Reading a fallback description after import](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#reading-a-fallback-description-after-import)
+  - [Method index](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#method-index)
+    - [JSON methods](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#json-methods)
+    - [Build a query](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#build-a-query)
+    - [Read results](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#read-results)
+    - [Create and write entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#create-and-write-entities)
+    - [Search text](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#search-text)
+  - [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#queries-and-crud)
+    - [Filter, order, and page](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#filter-order-and-page)
+      - [Where](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#where)
+      - [Select](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#select)
+      - [OrderBy and OrderByDescending](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#orderby-and-orderbydescending)
+      - [ThenBy and ThenByDescending](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#thenby-and-thenbydescending)
+      - [Skip and Take](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#skip-and-take)
+      - [ToList](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#tolist)
+      - [Combined filtering and paging example](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#combined-filtering-and-paging-example)
+    - [Contains with case and accent options](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#contains-with-case-and-accent-options)
+      - [IgnoreCase: ignore uppercase and lowercase](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#ignorecase-ignore-uppercase-and-lowercase)
+      - [IgnoreNonSpace: ignore accents, preserve case](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#ignorenonspace-ignore-accents-preserve-case)
+      - [Combine the options](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#combine-the-options)
+      - [Options, nulls, and SQL translation](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#options-nulls-and-sql-translation)
+    - [StartsWith with case and accent options](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#startswith-with-case-and-accent-options)
+    - [Single rows and aggregates](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#single-rows-and-aggregates)
+      - [FirstOrDefault](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#firstordefault)
+      - [SingleOrDefault](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#singleordefault)
+      - [Any](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#any)
+      - [Count and LongCount](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#count-and-longcount)
+      - [Combined result examples](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#combined-result-examples)
+    - [Query a language](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#query-a-language)
+    - [Create](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#create)
+    - [Insert](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#insert)
+    - [Update](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#update)
+    - [Delete](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#delete)
+    - [Group multiple writes](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#group-multiple-writes)
+    - [Query limits and cached entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#query-limits-and-cached-entities)
+  - [Migrating existing entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#migrating-existing-entities)
+    - [Updating namespace imports](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#updating-namespace-imports)
+    - [Migrating interface contracts](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#migrating-interface-contracts)
+  - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntity#related-topics)
+- [BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityDB) reads from and writes to SQL.
+  - [When to use BlueprintEntityDB](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityDB#when-to-use-blueprintentitydb)
+  - [Define and register a DB entity](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityDB#define-and-register-a-db-entity)
+  - [Read and write data](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityDB#read-and-write-data)
+  - [Related entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityDB#related-entities)
+- [BlueprintEntityRAM](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM) serves eligible queries from RAM and synchronizes the cache through SQL Server Change Tracking.
+  - [When to use BlueprintEntityRAM](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM#when-to-use-blueprintentityram)
+  - [Define and register a RAM entity](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM#define-and-register-a-ram-entity)
+  - [Read from RAM or SQL](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM#read-from-ram-or-sql)
+  - [Write and refresh](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM#write-and-refresh)
+  - [Cache configuration](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-BlueprintEntityRAM#cache-configuration)
+
+## Entity Mapping
+
+- [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations) covers field configuration, indexes, generated values, and concurrency tokens.
+  - [Annotation reference](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#annotation-reference)
+  - [Reading the examples](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#reading-the-examples)
+  - [Blueprint annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#blueprint-annotations)
+    - [Entity](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#entity)
+    - [EntityIndex](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#entityindex)
+    - [Multilingual](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#multilingual)
+    - [FallbackToDefaultLanguage](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#fallbacktodefaultlanguage)
+    - [AutoInclude](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#autoinclude)
+  - [.NET and EF Core annotations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#net-and-ef-core-annotations)
+    - [Required](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#required)
+    - [MaxLength](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#maxlength)
+    - [StringLength](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#stringlength)
+    - [Timestamp](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#timestamp)
+    - [ConcurrencyCheck](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#concurrencycheck)
+    - [Column](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#column)
+    - [NotMapped](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#notmapped)
+    - [ForeignKey](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#foreignkey)
+    - [InverseProperty](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#inverseproperty)
+    - [Precision](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#precision)
+    - [DefaultValue](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#defaultvalue)
+    - [DefaultValueSql](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#defaultvaluesql)
+    - [ReadOnly](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#readonly)
+  - [Example contract](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#example-contract)
+  - [Nullability and defaults](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#nullability-and-defaults)
+  - [Read-only and computed properties](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#read-only-and-computed-properties)
+  - [Concurrency](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#concurrency)
+  - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-DataAnnotations#related-topics)
+- [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships) covers foreign keys, references, inverse collections, and automatic loading.
+  - [Define a brand and its products](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships#define-a-brand-and-its-products)
+  - [Load related data](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships#load-related-data)
+  - [Insert a parent and child together](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships#insert-a-parent-and-child-together)
+  - [Updates and deletes](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships#updates-and-deletes)
+  - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-Relationships#related-topics)
+- [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities) covers languages and translations.
+  - [Configure languages](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#configure-languages)
+  - [Declare translated fields](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#declare-translated-fields)
+  - [Write translations](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#write-translations)
+  - [Read a language](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#read-a-language)
+  - [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#default-language-fallback)
+  - [Required translations and configuration changes](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#required-translations-and-configuration-changes)
+  - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Entities/Entitites-MultilingualEntities#related-topics)
+
+## Triggers
+
+- [Entity Triggers](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers) shows how to declare and install prepared triggers.
+  - [Contents](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#contents)
+  - [BlueprintEntityTrigger](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#blueprintentitytrigger)
+    - [Declare a trigger](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#declare-a-trigger)
+  - [Prepared Triggers](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#prepared-triggers)
+    - [PreparedTrigger_MaintainCount](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainCount) counts related rows, such as products per brand.
+    - [PreparedTrigger_MaintainHierarchyLevel](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainHierarchyLevel) maintains the depth of each row in a tree.
+    - [PreparedTrigger_MaintainValue](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValue) stores a calculated decimal value, such as a price with VAT.
+    - [PreparedTrigger_MaintainValueHistory](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValueHistory) records daily changes to a stored value.
+    - [PreparedTrigger_MaintainParentMinimum](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainParentMinimum) stores the minimum of dated child values on the parent.
+    - [PreparedTrigger_MaintainFirstValue](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainFirstValue) copies a value from the first child row in sort order.
+    - [Registration and existing rows](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#registration-and-existing-rows)
+  - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Entities/EntityTriggers/Entitites-EntityTriggers#related-topics)
+
+[Wiki home](https://github.com/SourceRabbit/Blueprint/wiki/Home)

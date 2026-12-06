@@ -228,4 +228,4 @@ Reading does not reconstruct the original `Exception` object. Later writes do no
 
 ## Related topics
 
-[SqlLog](https://github.com/SourceRabbit/Blueprint/wiki/Log/Log-SqlLog) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing)
+[SqlLog](https://github.com/SourceRabbit/Blueprint/wiki/Log/Log-SqlLog) · [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/GettingStarted) · [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing/Contributing)
