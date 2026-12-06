@@ -24,7 +24,7 @@ The language list must satisfy these rules:
 - Exactly one language has `string.Empty` as its prefix. This is the default language, regardless of its ID or position in the list.
 - Null languages, null prefixes, and nonempty whitespace-only prefixes are rejected.
 
-The database keeps an independent copy of the list. Changing the supplied list later does not reconfigure its languages. After activation, read the configured languages through `database.Languages`. For translation storage, language selection, and changing language configurations, see [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities).
+The database keeps an independent copy of the list. Changing the supplied list later does not reconfigure its languages. After activation, read the configured languages through `database.Languages`. For translation storage, language selection, and changing language configurations, see [Multilingual Properties](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties).
 
 ### A database with one language
 

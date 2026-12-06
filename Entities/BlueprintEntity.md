@@ -21,7 +21,7 @@
 | `ID` | `long` | The primary key, stored as `bigint` in SQL Server. A new entity starts with zero; insertion assigns the generated ID to the same instance. |
 | `CurrentLanguage` | `long` | The configured language ID used when reading or assigning multilingual properties. It is not stored as a database column. |
 
-New instances use the language whose configured prefix is empty. The default language is determined by that prefix, not by a particular ID. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities) for language configuration and translated properties.
+New instances use the language whose configured prefix is empty. The default language is determined by that prefix, not by a particular ID. See [Multilingual Properties](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties) for language configuration and translated properties.
 
 ## Choosing an entity base
 
@@ -141,7 +141,7 @@ Console.WriteLine(greek.GetProperty("Description").GetRawText());
 | `null` | `"Over-ear headphones."` | `null` |
 | `""` | `"Over-ear headphones."` | `""` |
 
-The getter uses the English fallback for both values. Reading it leaves the stored Greek translation untouched, so `ToJson()` preserves the exact value supplied to `FromJson()`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#default-language-fallback).
+The getter uses the English fallback for both values. Reading it leaves the stored Greek translation untouched, so `ToJson()` preserves the exact value supplied to `FromJson()`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#default-language-fallback).
 
 ## Method index
 
@@ -573,4 +573,4 @@ The Entity API calls stay the same. With unchanged names and mappings, this migr
 
 ## Related topics
 
-[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/SqlDatabase-%28Microsoft-SQL-Server%29) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Data-Annotations) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Relationships) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities) · [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/EShop---Checkout-Tutorial) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Transactions) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/RAM-Caching)
+[SQL Server](https://github.com/SourceRabbit/Blueprint/wiki/SqlDatabase-%28Microsoft-SQL-Server%29) · [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Data-Annotations) · [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Relationships) · [Multilingual Properties](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties) · [EShop - Checkout Tutorial](https://github.com/SourceRabbit/Blueprint/wiki/EShop---Checkout-Tutorial) · [User manual](https://github.com/SourceRabbit/Blueprint/wiki/Home) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Transactions) · [RAM Caching](https://github.com/SourceRabbit/Blueprint/wiki/RAM-Caching)

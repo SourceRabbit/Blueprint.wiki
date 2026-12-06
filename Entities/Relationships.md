@@ -99,4 +99,4 @@ Relationships use restricted delete behavior. Remove or reassign dependent rows 
 
 ## Related topics
 
-[Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Data-Annotations) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintEntity#queries-and-crud) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Transactions) · [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities)
+[Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Data-Annotations) · [Queries and CRUD](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintEntity#queries-and-crud) · [Transactions](https://github.com/SourceRabbit/Blueprint/wiki/Transactions) · [Multilingual Properties](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties)

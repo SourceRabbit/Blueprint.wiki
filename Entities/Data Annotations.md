@@ -102,7 +102,7 @@ Apply `[Multilingual]` to a mapped string property to store a separate value for
 public abstract string? Title { get; set; }
 ```
 
-`CurrentLanguage` selects the value read or assigned on an instance. Queries select a language through the Entity API. Abstract properties are supported; implemented multilingual properties require overridable accessors. Without fallback, a missing translation stays null or empty when read. See [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities) for language configuration and read/write examples.
+`CurrentLanguage` selects the value read or assigned on an instance. Queries select a language through the Entity API. Abstract properties are supported; implemented multilingual properties require overridable accessors. Without fallback, a missing translation stays null or empty when read. See [Multilingual Properties](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties) for language configuration and read/write examples.
 
 ### FallbackToDefaultLanguage
 
@@ -114,7 +114,7 @@ Combine `[FallbackToDefaultLanguage]` with `[Multilingual]` when a missing trans
 public abstract string? Title { get; set; }
 ```
 
-Fallback applies when the selected translation is null or `""`; whitespace is returned unchanged. It affects reads, including SQL and RAM predicates and projections, without changing the stored translation or `CurrentLanguage`. The default language is the configured language with an empty prefix. Registration rejects this annotation without `Multilingual`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#default-language-fallback).
+Fallback applies when the selected translation is null or `""`; whitespace is returned unchanged. It affects reads, including SQL and RAM predicates and projections, without changing the stored translation or `CurrentLanguage`. The default language is the configured language with an empty prefix. Registration rejects this annotation without `Multilingual`. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#default-language-fallback).
 
 ### AutoInclude
 
@@ -361,7 +361,7 @@ For ordinary reference properties, nullable reference annotations affect whether
 
 For multilingual properties, use an explicit `[Required]` only when **every configured translation** must exist. A non-nullable C# reference annotation alone does not require all translations. Length, precision, and column options apply to the generated language columns.
 
-Use `[FallbackToDefaultLanguage]` on a mapped `[Multilingual]` string to opt into default-language fallback for `null` and `""`. Whitespace remains unchanged. Fallback affects reads in SQL and RAM cache; writes still target the selected translation and `[Required]` continues to constrain stored values. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#default-language-fallback) for examples and query behavior.
+Use `[FallbackToDefaultLanguage]` on a mapped `[Multilingual]` string to opt into default-language fallback for `null` and `""`. Whitespace remains unchanged. Fallback affects reads in SQL and RAM cache; writes still target the selected translation and `[Required]` continues to constrain stored values. See [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#default-language-fallback) for examples and query behavior.
 
 `DefaultValue` defines a database default; it is not a general initializer for an object returned by `Create()`. Assign values the application needs explicitly. See [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Schema-Synchronization) for adding required fields to populated tables.
 

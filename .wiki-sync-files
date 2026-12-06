@@ -35,7 +35,7 @@ Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainHierarchyLevel.
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainParentMinimum.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValue.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainValueHistory.md
-Entities/Multilingual Entities.md
+Entities/Multilingual Properties.md
 Entities/Relationships.md
 FileSystem/Blueprint File System.md
 FileSystem/BlueprintFileSystem.md

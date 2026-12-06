@@ -98,14 +98,14 @@
   - [Insert a parent and child together](https://github.com/SourceRabbit/Blueprint/wiki/Relationships#insert-a-parent-and-child-together)
   - [Updates and deletes](https://github.com/SourceRabbit/Blueprint/wiki/Relationships#updates-and-deletes)
   - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Relationships#related-topics)
-- [Multilingual Entities](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities) covers languages and translations.
-  - [Configure languages](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#configure-languages)
-  - [Declare translated fields](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#declare-translated-fields)
-  - [Write translations](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#write-translations)
-  - [Read a language](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#read-a-language)
-  - [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#default-language-fallback)
-  - [Required translations and configuration changes](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#required-translations-and-configuration-changes)
-  - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Entities#related-topics)
+- [Multilingual Properties](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties) covers languages and translations.
+  - [Configure languages](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#configure-languages)
+  - [Declare translated fields](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#declare-translated-fields)
+  - [Write translations](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#write-translations)
+  - [Read a language](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#read-a-language)
+  - [Default-language fallback](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#default-language-fallback)
+  - [Required translations and configuration changes](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#required-translations-and-configuration-changes)
+  - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties#related-topics)
 
 ## Triggers
 

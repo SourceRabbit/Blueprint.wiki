@@ -1,3 +1,5 @@
+<a name="multilingual-properties"></a>
+
 <a name="multilingual-entities"></a>
 
 Mark a property with `[Multilingual]` to store a value for each configured language. All translations belong to one row with one entity ID; languages do not create duplicate entity rows.
