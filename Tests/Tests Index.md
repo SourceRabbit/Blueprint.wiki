@@ -4,6 +4,8 @@
   - [Run tests](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#run-tests)
   - [Test lifecycle](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#test-lifecycle)
   - [Performance Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#performance-test)
+  - [Product Update Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#product-update-test)
+  - [Product Delete Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#product-delete-test)
   - [Add a test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#add-a-test)
 
 [Wiki home](https://github.com/SourceRabbit/Blueprint/wiki/Home)
