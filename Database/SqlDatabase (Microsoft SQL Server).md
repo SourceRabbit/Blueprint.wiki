@@ -2,7 +2,7 @@
 
 `SqlDatabase`, in the `Blueprint.Database.Sql` namespace, is Blueprint's Microsoft SQL Server provider. It inherits configuration, entity registration, and resource management from the abstract [BlueprintDatabase](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintDatabase) class and implements `IDisposable`.
 
-This guide covers connection settings, languages, entity registration, and application lifetime. Its complete example follows the [EntitiesTutorial](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint.Tests/Tutorial1/EntitiesTutorial.cs) initialization flow.
+This guide covers connection settings, languages, entity registration, and application lifetime. The [complete example](#complete-example-from-entitiestutorial) shows how to initialize the database and register an entity.
 
 Before writing code, read [Contributing](https://github.com/SourceRabbit/Blueprint/wiki/Contributing). Follow [Getting Started](https://github.com/SourceRabbit/Blueprint/wiki/Getting-Started) to reference Blueprint in a .NET 10 application using C# 14.
 

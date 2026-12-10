@@ -55,4 +55,6 @@ Storage/LocalFileStorage.md
 SystemMetricsReporter/Blueprint System Metrics.md
 SystemMetricsReporter/BlueprintSystemMetricsReporter.md
 SystemMetricsReporter/SqlSystemMetricsReporter.md
+Tests/Blueprint Tests.md
+Tests/Tests Index.md
 Troubleshooting.md

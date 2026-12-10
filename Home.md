@@ -91,6 +91,12 @@ This manual describes the consumer API available in this repository. Examples ta
 
 <sub>[Full index](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-System-Metrics)</sub>
 
+## Blueprint Tests
+
+- [Blueprint Tests](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests) explains how to run tests, how they manage temporary databases, and how to register a new test.
+
+<sub>[Full index](https://github.com/SourceRabbit/Blueprint/wiki/Tests-Index)</sub>
+
 ## Help
 
 - [Troubleshooting](https://github.com/SourceRabbit/Blueprint/wiki/Troubleshooting): identify common configuration, mapping, query, and transaction problems.
