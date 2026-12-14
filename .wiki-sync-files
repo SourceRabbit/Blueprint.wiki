@@ -30,6 +30,7 @@ Entities/BlueprintEntityRAM.md
 Entities/Data Annotations.md
 Entities/EntityTriggers/Entity Triggers.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainCount.md
+Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainDefaultForeignKey.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainFirstValue.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainHierarchyLevel.md
 Entities/EntityTriggers/PreparedTriggers/PreparedTrigger_MaintainParentMinimum.md

@@ -120,6 +120,11 @@
     - [PreparedTrigger_MaintainValueHistory](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainValueHistory) records daily changes to a stored value.
     - [PreparedTrigger_MaintainParentMinimum](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainParentMinimum) stores the minimum of dated child values on the parent.
     - [PreparedTrigger_MaintainFirstValue](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainFirstValue) copies a value from the first child row in sort order.
+    - [PreparedTrigger_MaintainDefaultForeignKey](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey) preserves a valid selection and replaces it when its assignment disappears.
+      - [Declare the rule](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey#declare-the-rule)
+      - [Constructor parameters](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey#constructor-parameters)
+      - [Selection and installation](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey#selection-and-installation)
+      - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey#related-topics)
     - [Registration and existing rows](https://github.com/SourceRabbit/Blueprint/wiki/Entity-Triggers#registration-and-existing-rows)
   - [Related topics](https://github.com/SourceRabbit/Blueprint/wiki/Entity-Triggers#related-topics)
 

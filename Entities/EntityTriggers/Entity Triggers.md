@@ -13,6 +13,7 @@ Declare a trigger in C# when a stored value must stay in sync with other rows or
   - [PreparedTrigger_MaintainValueHistory](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainValueHistory) records daily changes to a stored value.
   - [PreparedTrigger_MaintainParentMinimum](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainParentMinimum) stores the minimum of dated child values on the parent.
   - [PreparedTrigger_MaintainFirstValue](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainFirstValue) copies a value from the first child row in sort order.
+  - [PreparedTrigger_MaintainDefaultForeignKey](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey) preserves a valid selection and replaces it when its assignment disappears.
 
 ## BlueprintEntityTrigger
 
@@ -48,7 +49,7 @@ The `Blueprint.Entities.Triggers.PreparedTriggers` namespace contains the built-
 
 ### Registration and existing rows
 
-Registration creates missing triggers. The count, first-value, hierarchy-level, calculated-value and parent minimum rules also populate existing rows when they install. The value-history rule begins recording with the first qualifying change after installation. Prepared triggers also support explicit `Install(database)` calls for registered entities. Manage any trigger already present in the database with an explicit SQL migration when its definition needs to change. [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Schema-Synchronization)
+Registration creates missing triggers. The count, first-value, default foreign key, hierarchy-level, calculated-value and parent minimum rules also populate existing rows when they install. The value-history rule begins recording with the first qualifying change after installation. Prepared triggers also support explicit `Install(database)` calls for registered entities. Manage any trigger already present in the database with an explicit SQL migration when its definition needs to change. [Schema Synchronization](https://github.com/SourceRabbit/Blueprint/wiki/Schema-Synchronization)
 
 ## Related topics
 

@@ -22,7 +22,7 @@ This manual describes the consumer API available in this repository. Examples ta
 - [Data Annotations](https://github.com/SourceRabbit/Blueprint/wiki/Data-Annotations): configure fields, indexes, generated values, and concurrency tokens.
   - [Relationships](https://github.com/SourceRabbit/Blueprint/wiki/Relationships): define foreign keys, reference properties, inverse collections, and automatic loading.
   - [Multilingual Properties](https://github.com/SourceRabbit/Blueprint/wiki/Multilingual-Properties): configure languages and read or update translations.
-- [Entity Triggers](https://github.com/SourceRabbit/Blueprint/wiki/Entity-Triggers) shows how to declare and install prepared triggers.
+- [Entity Triggers](https://github.com/SourceRabbit/Blueprint/wiki/Entity-Triggers) shows how to declare and install prepared triggers, including [default foreign keys](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey).
 
 <sub>[Full index](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Entities)</sub>
 

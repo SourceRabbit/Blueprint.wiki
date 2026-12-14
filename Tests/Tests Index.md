@@ -6,6 +6,7 @@
   - [Performance Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#performance-test)
   - [Product Update Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#product-update-test)
   - [Product Delete Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#product-delete-test)
+  - [Default Foreign Key Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#default-foreign-key-test)
   - [Add a test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#add-a-test)
 
 [Wiki home](https://github.com/SourceRabbit/Blueprint/wiki/Home)
