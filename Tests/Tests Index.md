@@ -7,6 +7,8 @@
   - [Product Update Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#product-update-test)
   - [Product Delete Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#product-delete-test)
   - [Default Foreign Key Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#default-foreign-key-test)
+  - [Session Manager Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#session-manager-test)
+  - [Sessions Performance Test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#sessions-performance-test)
   - [Add a test](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Tests#add-a-test)
 
 [Wiki home](https://github.com/SourceRabbit/Blueprint/wiki/Home)

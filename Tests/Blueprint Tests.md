@@ -41,6 +41,24 @@ The reported time covers product preparation and insertion. The runner reserves 
 
 `BlueprintTest_DefaultForeignKey` uses the dedicated `BlueprintDefaultForeignKeyTest` database. It installs the [default foreign key trigger](https://github.com/SourceRabbit/Blueprint/wiki/PreparedTrigger_MaintainDefaultForeignKey) on existing assignments, selects a different category manually and verifies how inserts, updates and deletions affect the selection and change flag. The runner drops the test database before and after the test. [Test source](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint.Tests/DefaultForeignKey/BlueprintTest_DefaultForeignKey.cs)
 
+## Session Manager Test
+
+[BlueprintTest_SessionManager](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint.Tests/Sessions/BlueprintTest_SessionManager.cs) simulates 1,000 concurrent users visiting 20 pages each. Four [SqlSessionManager](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintSessionManager#sql-server) instances run in the test process and share one session table. Each front end uses a distinct SQL connection pool when pooling is enabled. The runner drops the dedicated `BlueprintSessionManagerTest` database before and after the test.
+
+Each user opens a new session on the first page, then passes its `Guid` to `StartSessionAsync` for the next 19 pages in sequence. One round-robin counter routes every request across front ends 1, 2, 3 and 4 in order. The test checks that all 1,000 users have distinct session IDs, that each user keeps the same ID and that each front end serves 5,000 requests.
+
+**Results** shows the total elapsed milliseconds from releasing all users until the last page completes. The 20,000 requests cover 1,000 session creations and 19,000 reads. The test calls the session API directly and excludes HTTP, page rendering, database setup, manager initialization and teardown.
+
+## Sessions Performance Test
+
+[BlueprintTest_SessionsPerformance](https://github.com/SourceRabbit/Blueprint/blob/main/Visual%20Studio%20Project/Blueprint.Tests/SessionsPerformance/BlueprintTest_SessionsPerformance.cs) runs the [Session Manager Test scenario](#session-manager-test) with **1,000,000 active sessions already in SQL Server**. The runner drops the dedicated `BlueprintSessionsPerformanceTest` database before and after each run.
+
+Four managers create the initial sessions through `StartSessionAsync()` with up to 32 simultaneous requests. Each session starts with an empty payload and the default 30-minute idle timeout. SQL Server verifies that all 1,000,000 sessions are still active before timing starts.
+
+The timer starts when the test releases 10,000 new users together. Each user opens 20 pages in sequence, creating a new session on the first page and resuming its GUID on the next 19. One global round-robin counter distributes the 200,000 requests evenly across the four front ends.
+
+**Results** shows the elapsed milliseconds until the last page finishes. The test verifies 10,000 distinct new IDs, 50,000 requests per front end and 1,010,000 active sessions at the end. Initial population, SQL count checks and teardown are outside the timed interval.
+
 ## Add a test
 
 1. Put each test in its own directory. Keep it independent and define the entity contracts and helpers it needs in that directory. Do not use classes from other tests.

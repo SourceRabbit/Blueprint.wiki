@@ -59,6 +59,20 @@ This manual describes the consumer API available in this repository. Examples ta
 
 <sub>[Full index](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-File-Storage)</sub>
 
+## Blueprint Sessions
+
+- [BlueprintSessionManager](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintSessionManager) explains how to open, edit, commit and destroy sessions.
+  - [SqlSessionManager](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintSessionManager#sql-server) shares sessions across application instances using SQL Server. Configure [connection pooling](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintSessionManager#connection-pooling) in the connection string.
+  - [Implement a provider](https://github.com/SourceRabbit/Blueprint/wiki/BlueprintSessionManager#implement-a-provider) covers the storage operations and version checks.
+
+<sub>[Full index](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Sessions)</sub>
+
+## Blueprint Pipelines
+
+- [Run a pipeline](https://github.com/SourceRabbit/Blueprint/wiki/Run-a-pipeline) explains how to register synchronous steps, pass a shared context and handle failures.
+
+<sub>[Full index](https://github.com/SourceRabbit/Blueprint/wiki/Blueprint-Pipelines)</sub>
+
 ## Blueprint Background Tasks
 
 - [Background Tasks](https://github.com/SourceRabbit/Blueprint/wiki/Background-Tasks): register work, use interval or daily schedules, and control execution.

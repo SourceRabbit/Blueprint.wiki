@@ -50,6 +50,10 @@ Log/Blueprint Log.md
 Log/BlueprintLog.md
 Log/MySqlLog (Coming Soon).md
 Log/SqlLog.md
+Pipelines/Blueprint Pipelines.md
+Pipelines/Run a pipeline.md
+Sessions/Blueprint Sessions.md
+Sessions/BlueprintSessionManager.md
 Storage/Blueprint File Storage.md
 Storage/FileStorage.md
 Storage/LocalFileStorage.md
